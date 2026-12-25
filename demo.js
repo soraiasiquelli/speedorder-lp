@@ -130,21 +130,21 @@
     lanchonete: ['Tenho uma lanchonete. ', '']
   };
 
-  /* answers: [garçom/divisão de conta, mais de um usuário, IA no WhatsApp, iFood ou nota] */
+  /* answers: [garçom/entrega/divisão de conta, mais de um usuário, IA no WhatsApp, iFood ou nota] */
   function pickPlan(a) {
     if (a[3]) return { i: 3, why: 'iFood e nota fiscal (NFC-e) só entram no Full Speed; a nota exige certificado digital e cadastro fiscal.' };
     if (a[2]) return { i: 2, why: 'A IA atendendo o WhatsApp começa no plano Turbo.' };
-    if (a[0] && a[1]) return { i: 1, why: 'Garçom, divisão de conta e equipe com várias pessoas começam no plano Speed.' };
-    if (a[0]) return { i: 1, why: 'App do garçom e divisão de conta começam no plano Speed.' };
+    if (a[0] && a[1]) return { i: 1, why: 'Garçom, entrega, divisão de conta e equipe com várias pessoas começam no plano Speed.' };
+    if (a[0]) return { i: 1, why: 'App do garçom, entrega e divisão de conta começam no plano Speed.' };
     if (a[1]) return { i: 1, why: 'Para mais de uma pessoa usar o sistema, a equipe ilimitada começa no Speed.' };
-    return { i: 0, why: 'Pedidos, cardápio digital, mesas com QR Code, tela da cozinha e caixa para 1 usuário.' };
+    return { i: 0, why: 'Pedido pelo QR Code da mesa e no balcão, tela da cozinha e caixa, para 1 usuário.' };
   }
 
   function planChooser(root) {
     var cards = document.querySelectorAll('#planos .plan');
     var links = document.querySelectorAll('#comecar a[href*="wa.me"]');
     var house = HOUSES[document.body.getAttribute('data-segment')] || HOUSES.home;
-    var questions = ['Tem garçom ou precisa dividir a conta?', 'Mais de uma pessoa usa o sistema?', 'Quer a IA atendendo o WhatsApp?', 'Recebe pedidos do iFood ou precisa emitir nota fiscal?'];
+    var questions = ['Tem garçom, faz entrega ou divide a conta?', 'Mais de uma pessoa usa o sistema?', 'Quer a IA atendendo o WhatsApp?', 'Recebe pedidos do iFood ou precisa emitir nota fiscal?'];
     var answers = [null, null, null, null];
     if (cards.length !== PLANS.length) return;
 

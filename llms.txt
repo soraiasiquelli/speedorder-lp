@@ -4,7 +4,7 @@
 
 ## Planos (valores mensais, em reais)
 
-- Start, R$ 89: pedidos, cardápio digital, mesas com QR Code, tela da cozinha, caixa e 1 usuário de equipe.
+- Start, R$ 89: pedidos na mesa e no balcão, cardápio digital, mesas com QR Code, tela da cozinha, caixa para pagamento no balcão e 1 usuário de equipe. Para casas pequenas que atendem na mesa e no balcão.
 - Speed, R$ 129: tudo do Start, mais app do garçom, divisão de conta, equipe ilimitada, taxas de entrega e entregador.
 - Turbo, R$ 180 (gestão + IA): tudo do Speed, mais atendente automático com IA, cardápio e pedidos pelo WhatsApp, Pix automático e atendimento humano no inbox.
 - Full Speed, R$ 250: tudo do Turbo, mais nota fiscal (NFC-e: exige certificado digital e cadastro fiscal do restaurante), integração com o iFood, maquininha PagBank e suporte prioritário.

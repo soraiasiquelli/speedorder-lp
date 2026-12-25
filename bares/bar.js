@@ -439,7 +439,7 @@
       line(state.people - rest === 1 ? '1 pessoa paga ' : (state.people - rest) + ' pessoas pagam ', base);
     }
 
-    var pay = el('button', 'btn btn--primary split__pay', 'Pagar com Pix ou cartão');
+    var pay = el('button', 'btn btn--primary split__pay', 'Registrar pagamento no caixa');
     pay.type = 'button';
     pay.addEventListener('click', function () {
       state.paid = true;
