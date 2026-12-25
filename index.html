@@ -343,7 +343,7 @@
           <h2 id="how-titulo" class="section-heading__title">Como o pedido anda</h2>
           <p>O SpeedOrder é um sistema para restaurante: o pedido é registrado uma vez e segue para quem precisa.</p>
         </div>
-        <ol class="flow">
+        <ol class="flow" id="demo-pedido">
           <li>
             <h3>1. O cliente pede</h3>
             <p>Pelo QR Code da mesa, com o garçom, no balcão ou pelo WhatsApp.</p>
@@ -419,7 +419,7 @@
           <h2 id="features-titulo" class="section-heading__title">O que o sistema faz</h2>
           <p>Os recursos variam conforme o plano.</p>
         </div>
-        <div class="groups">
+        <div class="groups" id="grupos">
           <div><h3>Salão e balcão</h3><ul>
             <li>Cardápio digital com QR Code</li><li>App do garçom</li><li>Mesas e comandas</li><li>Troca de mesa</li><li>Divisão de conta</li><li>Reservas</li>
           </ul></div>
@@ -456,6 +456,7 @@
           <h2 id="planos-titulo" class="section-heading__title">Planos</h2>
           <p>Valores por mês. Escolha pelo jeito que seu restaurante vende.</p>
         </div>
+        <div class="chooser" id="escolher-plano" hidden></div>
         <div class="plans">
           <article class="plan">
             <p class="plan__badge"></p>
@@ -671,7 +672,7 @@
         <a href="#topo" class="navbar__logo" aria-label="SpeedOrder, página inicial"><img src="/assets/logo-chapeu.svg" alt="" class="navbar__logo-img" width="36" height="37"><span class="brand-name">SpeedOrder</span></a>
         <p>Sistema para restaurantes com cardápio digital, tela da cozinha, caixa, mesas e entrega.</p>
         <p class="footer__contact">
-          <a href="mailto:contato@speedorder.com.br">contato@speedorder.com.br</a><br>
+          <a href="mailto:creations.sql@gmail.com">creations.sql@gmail.com</a><br>
           <a href="https://wa.me/5511944007513" target="_blank" rel="noopener noreferrer">(11) 94400-7513 · WhatsApp</a>
         </p>
       </div>
@@ -745,5 +746,7 @@
   </div>
 
   <script src="/menu.js" defer></script>
-  <script src="/ai-whatsapp/ai.js" defer></script></body>
+  <script src="/ai-whatsapp/ai.js" defer></script>
+  <script src="/demo.js" defer></script>
+</body>
 </html>
