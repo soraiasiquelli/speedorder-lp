@@ -140,10 +140,116 @@
       });
     } catch (e) { /* URLSearchParams indisponível */ }
 
-    form.addEventListener('submit', function () {
-      var tipo = form.querySelector('input[name="tipo_estabelecimento"]:checked');
-      track('generate_lead', { form_id: 'lead-form', business_type: tipo ? tipo.value : '' });
+    setupLeadSubmit(form);
+  }
+
+  /* Envio sem sair do site: resposta ok vai para /obrigado. O HTML mantém
+     action e method, então sem JavaScript o envio segue direto ao Formspree. */
+  function setupLeadSubmit(form) {
+    var TIMEOUT_MS = 15000;
+    var button = form.querySelector('[type="submit"]');
+    var buttonText = button ? button.textContent : '';
+    var sending = false;
+    var hadFocus = false;
+    var errorBox = null;
+
+    if (button) {
+      errorBox = el('p', 'lead-form__error');
+      errorBox.setAttribute('role', 'alert');
+      button.parentNode.insertBefore(errorBox, button.nextSibling);
+    }
+
+    function fieldValue(name, max) {
+      var field = form.querySelector('[name="' + name + '"]' + (name === 'tipo_estabelecimento' ? ':checked' : ''));
+      return field ? field.value.trim().slice(0, max) : '';
+    }
+    function trackLead() {
+      // Uma falha na medição nunca pode atrapalhar o envio.
+      try {
+        track('generate_lead', { form_id: 'lead-form', business_type: fieldValue('tipo_estabelecimento', 40) });
+      } catch (e) { /* segue o envio */ }
+    }
+    function setSending(value) {
+      sending = value;
+      if (!button) return;
+      button.disabled = value;
+      button.textContent = value ? 'Enviando...' : buttonText;
+    }
+    function showError() {
+      setSending(false);
+      if (!errorBox) return;
+      var link = el('a', null, 'chame no WhatsApp');
+      link.href = 'https://wa.me/5511944007513?text=' + encodeURIComponent('Olá! Quero agendar uma demonstração do SpeedOrder.');
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.setAttribute('data-track', 'whatsapp_click');
+      link.setAttribute('data-cta', 'form_erro');
+      errorBox.textContent = 'Não conseguimos confirmar o envio. Tente de novo ou ';
+      errorBox.appendChild(link);
+      errorBox.appendChild(document.createTextNode('.'));
+      // O botão desativado perde o foco: devolve para quem usa o teclado. O blur antes
+      // é preciso quando a falha é imediata e o navegador ainda não tirou o foco.
+      if (hadFocus && (document.activeElement === document.body || document.activeElement === button)) {
+        button.blur();
+        button.focus({ preventScroll: true });
+      }
+    }
+    function goToThanks() {
+      // Só o necessário para a página de obrigado. Nada disso vai na URL nem na medição.
+      try {
+        window.sessionStorage.removeItem('so_obrigado');
+        window.sessionStorage.setItem('so_obrigado', JSON.stringify({
+          nome: fieldValue('nome', 100).split(/\s+/)[0].slice(0, 30),
+          casa: fieldValue('estabelecimento', 60),
+          tipo: fieldValue('tipo_estabelecimento', 40),
+          de: window.location.pathname.slice(0, 60)
+        }));
+      } catch (e) { /* armazenamento bloqueado: a página mostra o texto neutro */ }
+      window.location.assign('/obrigado');
+    }
+
+    form.addEventListener('submit', function (e) {
+      if (!window.fetch || !window.FormData) { trackLead(); return; }
+      e.preventDefault();
+      if (sending) return;
+
+      var data = new FormData(form);
+      var controller = window.AbortController ? new AbortController() : null;
+      var finished = false;
+      if (errorBox) errorBox.textContent = '';
+      hadFocus = !!button && document.activeElement === button;
+      setSending(true);
+
+      var timer = window.setTimeout(function () {
+        finished = true;
+        if (controller) controller.abort();
+        showError();
+      }, TIMEOUT_MS);
+
+      window.fetch(form.action, {
+        method: 'POST',
+        body: data,
+        headers: { Accept: 'application/json' },
+        signal: controller ? controller.signal : undefined
+      }).then(function (response) {
+        if (finished) return;
+        finished = true;
+        window.clearTimeout(timer);
+        trackLead();
+        if (response.ok) goToThanks();
+        // Recusou o envio por aqui (ex.: pediu captcha): envia do jeito antigo.
+        else form.submit();
+      }, function () {
+        // Sem resposta não dá para saber se chegou: não reenvia sozinho.
+        if (finished) return;
+        finished = true;
+        window.clearTimeout(timer);
+        showError();
+      });
     });
+
+    // Voltando pelo botão do navegador, o formulário precisa estar normal.
+    window.addEventListener('pageshow', function () { setSending(false); });
   }
 
   document.addEventListener('click', function (e) {

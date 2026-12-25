@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recebemos seu pedido | SpeedOrder</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://www.speedorder.com.br/obrigado">
+  <link rel="icon" type="image/svg+xml" href="/assets/logo-chapeu.svg">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .ob { padding: var(--section-padding) 0; }
+    .ob__grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); grid-template-areas: "intro ticket" "next ticket"; grid-template-rows: auto 1fr; gap: 2rem 3.5rem; align-items: start; }
+    .ob__intro { grid-area: intro; }
+    .ob__next { grid-area: next; }
+    .ob__ticket { grid-area: ticket; }
+    .ob h1 { font-size: clamp(1.75rem, 3.6vw, 2.6rem); overflow-wrap: anywhere; }
+    .ob__intro p { margin-top: 1rem; max-width: 36rem; font-size: 1.0625rem; }
+    .ob h2 { font-size: 1.25rem; }
+    .ob__steps { margin-top: 1rem; counter-reset: passo; }
+    .ob__steps li { display: flex; gap: 0.75rem; padding-block: 0.75rem; border-top: 1px solid var(--gray-200); color: var(--gray-700); counter-increment: passo; }
+    .ob__steps li::before { content: counter(passo); font-weight: 700; color: var(--color-red); }
+    .ob__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+    .ob__ticket li { align-items: baseline; }
+    .ob__ticket li[hidden] { display: none; }
+    .ob__ticket li > span:first-child { flex-shrink: 0; color: var(--gray-500); }
+    .ob__ticket li > span + span { min-width: 0; text-align: right; font-weight: 600; overflow-wrap: anywhere; }
+    @media (max-width: 800px) {
+      .ob__grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "ticket" "next"; grid-template-rows: auto; gap: 1.5rem; }
+      .ob__actions .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body data-segment="obrigado">
+  <header class="navbar" role="banner">
+    <div class="container navbar__inner">
+      <a href="/" class="navbar__logo" aria-label="SpeedOrder, página inicial"><img src="/assets/logo-chapeu.svg" alt="" class="navbar__logo-img" width="36" height="37"><span class="brand-name">SpeedOrder</span></a>
+      <nav class="navbar__nav" aria-label="Navegação principal">
+        <ul class="navbar__links">
+          <li><a href="/#funcionalidades">Funcionalidades</a></li>
+          <li><a href="/#planos">Planos</a></li>
+          <li class="navbar__extra"><a href="/#faq">Dúvidas</a></li>
+          <li class="nav-drop">
+            <button type="button" class="nav-drop__btn">Segmentos<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="nav-drop__panel">
+              <div>
+                <p class="nav-drop__title">Sistema por segmento</p>
+                <ul>
+                  <li><a href="/pizzarias">Sistema para pizzaria</a></li>
+            <li><a href="/restaurantes">Sistema para restaurante</a></li>
+                  <li><a href="/bares">Sistema para bar</a></li>
+                  <li><a href="/lanchonetes">Sistema para lanchonete</a></li>
+                  <li><a href="/fast-food">Software para fast food</a></li>
+                  <li><a href="/cafeterias">Sistema para cafeteria</a></li>
+                  <li><a href="/food-trucks">Sistema para food truck</a></li>
+                </ul>
+              </div>
+              <div>
+                <p class="nav-drop__title">SpeedOrder AI no WhatsApp</p>
+                <ul>
+                  <li><a href="/ai-whatsapp">Atendimento automático no WhatsApp</a></li>
+                  <li><a href="/ai-whatsapp/pizzaria">IA para pizzaria no WhatsApp</a></li>
+                  <li><a href="/ai-whatsapp/hamburgueria">Robô de pedidos para hamburgueria</a></li>
+                  <li><a href="/ai-whatsapp/confeitaria">IA para confeitaria no WhatsApp</a></li>
+                  <li><a href="/ai-whatsapp/marmitaria">Robô de pedidos para marmitaria</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li><a href="/blog">Blog</a></li>
+          <li class="navbar__only-mobile"><a href="/#comecar" class="btn btn--primary btn--full">Agendar demonstração</a></li>
+        </ul>
+      </nav>
+      <div class="navbar__actions">
+        <a href="https://wa.me/5511944007513?text=Ol%C3%A1!%20Quero%20conhecer%20o%20SpeedOrder." class="btn btn--ghost btn--sm navbar__login" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="/#comecar" class="btn btn--primary btn--sm">Agendar demonstração</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="ob">
+      <div class="container ob__grid">
+        <div class="ob__intro">
+          <h1 id="ob-titulo">Obrigado. Recebemos seu contato.</h1>
+          <p id="ob-texto">Vamos preparar a conversa pensando na sua casa.</p>
+        </div>
+
+        <div class="screen ob__ticket" aria-label="Resumo do seu pedido">
+          <div class="screen__head"><strong>Comanda</strong><span>SpeedOrder</span></div>
+          <ul class="ticket">
+            <li id="ob-linha-casa" hidden><span>Casa</span><span id="ob-casa"></span></li>
+            <li id="ob-linha-tipo" hidden><span>Tipo</span><span id="ob-tipo"></span></li>
+            <li><span>Item</span><span>Demonstração do sistema</span></li>
+            <li class="ticket__total"><span>Situação</span><span class="status status--done">Pedido recebido</span></li>
+          </ul>
+        </div>
+
+        <div class="ob__next">
+          <h2>O que acontece agora</h2>
+          <ol class="ob__steps">
+            <li>Lemos o que você enviou.</li>
+            <li>Chamamos no WhatsApp ou e-mail informado para combinar o horário.</li>
+            <li id="ob-passo3">Mostramos o sistema com exemplos do seu tipo de casa.</li>
+          </ol>
+          <div class="ob__actions">
+            <a id="ob-whatsapp" class="btn btn--primary btn--lg" href="https://wa.me/5511944007513?text=Ol%C3%A1!%20Acabei%20de%20pedir%20uma%20demonstra%C3%A7%C3%A3o%20do%20SpeedOrder%20pelo%20site." target="_blank" rel="noopener noreferrer" data-track="whatsapp_click" data-cta="obrigado_whatsapp">Falar agora no WhatsApp</a>
+            <a id="ob-voltar" class="btn btn--outline btn--lg" href="/">Voltar para o início</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer" id="contato" role="contentinfo">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="/" class="navbar__logo" aria-label="SpeedOrder, página inicial"><img src="/assets/logo-chapeu.svg" alt="" class="navbar__logo-img" width="36" height="37"><span class="brand-name">SpeedOrder</span></a>
+        <p>Sistema para restaurantes com cardápio digital, tela da cozinha, caixa, mesas e entrega.</p>
+        <p class="footer__contact">
+          <a href="mailto:creations.sql@gmail.com">creations.sql@gmail.com</a><br>
+          <a href="https://wa.me/5511944007513" target="_blank" rel="noopener noreferrer">(11) 94400-7513 · WhatsApp</a>
+        </p>
+      </div>
+      <nav class="footer__nav" aria-label="Links do rodapé">
+        <div class="footer__col">
+          <h3>Sistema por segmento</h3>
+          <ul>
+            <li><a href="/pizzarias">Sistema para pizzaria</a></li>
+            <li><a href="/restaurantes">Sistema para restaurante</a></li>
+            <li><a href="/bares">Sistema para bar</a></li>
+            <li><a href="/lanchonetes">Sistema para lanchonete</a></li>
+            <li><a href="/fast-food">Software para fast food</a></li>
+            <li><a href="/cafeterias">Sistema para cafeteria</a></li>
+            <li><a href="/food-trucks">Sistema para food truck</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h3>SpeedOrder AI</h3>
+          <ul>
+            <li><a href="/ai-whatsapp">Atendimento automático no WhatsApp</a></li>
+            <li><a href="/ai-whatsapp/pizzaria">IA para pizzaria no WhatsApp</a></li>
+            <li><a href="/ai-whatsapp/hamburgueria">Robô de pedidos para hamburgueria</a></li>
+            <li><a href="/ai-whatsapp/confeitaria">IA para confeitaria no WhatsApp</a></li>
+            <li><a href="/ai-whatsapp/marmitaria">Robô de pedidos para marmitaria</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h3>SpeedOrder</h3>
+          <ul>
+            <li><a href="/">Cardápio digital, PDV e KDS</a></li>
+            <li><a href="/blog">Blog</a></li>
+            <li><a href="/#comecar">Contato</a></li>
+            <li><a href="/privacidade">Política de Privacidade</a></li>
+            <li><a href="/termos">Termos de Uso</a></li>
+            <li><button type="button" class="footer__link-btn" data-consent-open>Preferências de cookies</button></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="container footer__bottom">
+      <p>© 2026 SpeedOrder. Todos os direitos reservados.</p>
+      <p>Desenvolvido por <a href="https://www.pleiadessystems.com.br" target="_blank" rel="noopener noreferrer">Pleiades Systems</a> · CNPJ 68.472.999/0001-05</p>
+    </div>
+  </footer>
+
+  <div class="consent" id="consent" role="dialog" aria-modal="false" aria-labelledby="consent-titulo" hidden>
+    <div class="consent__text">
+      <p id="consent-titulo" class="consent__title">Cookies de medição</p>
+      <p>Com a sua permissão, usamos cookies do Google Analytics e, quando ativado, do Meta Pixel para medir visitas e a eficácia dos nossos anúncios. Você pode mudar isso a qualquer momento no rodapé. <a href="/privacidade">Política de Privacidade</a>.</p>
+    </div>
+    <div class="consent__actions">
+      <button type="button" class="btn btn--outline btn--sm" data-consent="denied">Recusar</button>
+      <button type="button" class="btn btn--outline btn--sm" data-consent="granted">Aceitar</button>
+    </div>
+  </div>
+
+  <script src="/menu.js" defer></script>
+  <script src="/ai-whatsapp/ai.js" defer></script>
+  <script>
+  /* Personaliza a página com o que o formulário guardou nesta aba. */
+  (function () {
+    'use strict';
+    var data;
+    try { data = JSON.parse(window.sessionStorage.getItem('so_obrigado')); } catch (e) { return; }
+    if (!data || typeof data !== 'object') return;
+
+    function text(value, max) { return typeof value === 'string' ? value.trim().slice(0, max) : ''; }
+    function byId(id) { return document.getElementById(id); }
+
+    // valor do formulário: [como falar da casa, exemplos de quê]
+    var TIPOS = {
+      'pizzaria': ['sua pizzaria', 'pizzaria'],
+      'pizzaria com salão': ['sua pizzaria', 'pizzaria'],
+      'restaurante': ['seu restaurante', 'restaurante'],
+      'restaurante com delivery': ['seu restaurante', 'restaurante'],
+      'bar': ['seu bar', 'bar'],
+      'pub / choperia': ['seu pub ou choperia', 'bar'],
+      'lanchonete': ['sua lanchonete', 'lanchonete'],
+      'lanchonete universitaria': ['sua lanchonete', 'lanchonete'],
+      'lanchonete universitária': ['sua lanchonete', 'lanchonete'],
+      'hamburgueria': ['sua hamburgueria', 'hamburgueria'],
+      'cafeteria': ['sua cafeteria', 'cafeteria'],
+      'food truck': ['seu food truck', 'food truck'],
+      'fast food': ['seu fast food', 'fast food'],
+      'confeitaria': ['sua confeitaria', 'confeitaria'],
+      'doceria': ['sua doceria', 'doceria'],
+      'marmitaria': ['sua marmitaria', 'marmitaria'],
+      'padaria': ['sua padaria', 'padaria'],
+      'quiosque': ['seu quiosque', 'quiosque'],
+      'barraca de eventos': ['sua barraca', 'barraca de eventos'],
+      'delivery': ['seu delivery', 'delivery'],
+      'rede / franquia': ['sua rede', 'rede']
+    };
+    var PAGINAS = ['/pizzarias', '/restaurantes', '/bares', '/lanchonetes', '/fast-food', '/cafeterias', '/food-trucks',
+      '/ai-whatsapp', '/ai-whatsapp/pizzaria', '/ai-whatsapp/hamburgueria', '/ai-whatsapp/confeitaria', '/ai-whatsapp/marmitaria'];
+
+    var nome = text(data.nome, 30);
+    var casa = text(data.casa, 60);
+    var tipo = text(data.tipo, 40);
+    var chave = tipo.toLowerCase();
+    var info = Object.prototype.hasOwnProperty.call(TIPOS, chave) ? TIPOS[chave] : null;
+
+    if (nome) byId('ob-titulo').textContent = 'Obrigado, ' + nome + '. Recebemos seu pedido.';
+    if (casa) {
+      byId('ob-casa').textContent = casa;
+      byId('ob-linha-casa').hidden = false;
+    }
+    if (info) {
+      var preposicao = info[0].indexOf('seu ') === 0 ? 'no ' : 'na ';
+      byId('ob-texto').textContent = 'Vamos preparar a conversa pensando ' + preposicao + info[0] + '.';
+      byId('ob-passo3').textContent = 'Mostramos o sistema com exemplos de ' + info[1] + '.';
+      byId('ob-tipo').textContent = tipo;
+      byId('ob-linha-tipo').hidden = false;
+      byId('ob-whatsapp').href = 'https://wa.me/5511944007513?text=' + encodeURIComponent(
+        'Olá! Acabei de pedir uma demonstração do SpeedOrder pelo site. Tipo de casa: ' + tipo + '.');
+    }
+
+    var de = text(data.de, 60).replace(/(\/index)?\.html$/, '').replace(/(.)\/$/, '$1');
+    if (PAGINAS.indexOf(de) !== -1) {
+      byId('ob-voltar').href = de;
+      byId('ob-voltar').textContent = 'Voltar para a demonstração';
+    }
+  })();
+  </script>
+</body>
+</html>
