@@ -21,6 +21,7 @@ A IA no WhatsApp está disponível apenas nos planos Turbo e Full Speed.
 
 ## Sistema por segmento
 
+- [Sistema para pizzaria](https://www.speedorder.com.br/pizzarias)
 - [Sistema para restaurante](https://www.speedorder.com.br/restaurantes)
 - [Sistema para bar](https://www.speedorder.com.br/bares)
 - [Sistema para lanchonete](https://www.speedorder.com.br/lanchonetes)

@@ -121,6 +121,7 @@
   /* Como a mensagem do WhatsApp se apresenta em cada página. */
   var HOUSES = {
     home: ['', ' para o meu restaurante'],
+    pizzaria: ['Tenho uma pizzaria. ', ''],
     restaurante: ['Tenho um restaurante. ', ''],
     bar: ['Tenho um bar. ', ''],
     cafeteria: ['Tenho uma cafeteria. ', ''],
