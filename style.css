@@ -516,9 +516,7 @@ summary:focus-visible { outline: 2px solid var(--color-red); outline-offset: 2px
 }
 @media (max-width: 620px) {
   .lines--2 { grid-template-columns: 1fr; }
-  .names p { display: none; }
-  .names h3 { font-weight: 500; }
-  .names { column-gap: 1rem; }
+  .names { grid-template-columns: 1fr; }
   .page-segment .hero__subtitle { font-size: 1rem; }
 }
 @media (min-width: 901px) and (max-width: 1080px) {
