@@ -114,6 +114,10 @@
       tab: {},
       order: [],
       rounds: 0,
+      table: 12,
+      last: {},
+      compare: null,
+      moving: false,
       closing: false,
       people: 4,
       paid: false,
@@ -121,6 +125,7 @@
     };
     kdsEl.querySelectorAll('.kds-ticket:not(.kds-ticket--old)').forEach(function (t) { t.remove(); });
     if (afterEl) afterEl.hidden = true;
+    renderTable();
     renderTabs();
     renderMenu();
     renderSend();
@@ -221,11 +226,19 @@
       : 'Enviar pedido · ' + n + (n === 1 ? ' item' : ' itens') + ' · ' + brl(cartTotal());
   }
 
-  sendBtn.addEventListener('click', function () {
-    if (!cartCount() || state.paid) return;
-    var ids = Object.keys(state.cart);
+  /* Número da mesa no cardápio e no título da comanda */
+  function renderTable() {
+    var head = document.querySelector('.qm-head__table');
+    var label = document.getElementById('bd-tab-label');
+    if (head) head.textContent = 'Mesa ' + state.table;
+    if (label) label.textContent = 'Comanda · Mesa ' + state.table;
+  }
 
-    // Ticket na produção
+  /* Ticket na produção e itens na comanda */
+  function sendRound(items) {
+    var ids = Object.keys(items);
+    var count = ids.reduce(function (n, id) { return n + items[id]; }, 0);
+
     kdsEl.querySelectorAll('.kds-ticket--new').forEach(function (t) {
       t.classList.remove('kds-ticket--new');
       var tag = t.querySelector('.tag');
@@ -234,11 +247,11 @@
     var t = el('div', 'kds-ticket kds-ticket--new');
     var head = el('div', 'kds-ticket__head');
     head.appendChild(el('span', 'tag tag--new', 'Novo'));
-    head.appendChild(el('span', 'mono', 'Mesa 12 · QR Code · #' + String(roundSeq++).padStart(3, '0')));
+    head.appendChild(el('span', 'mono', 'Mesa ' + state.table + ' · QR Code · #' + String(roundSeq++).padStart(3, '0')));
     t.appendChild(head);
     ids.forEach(function (id) {
       var p = el('p');
-      p.appendChild(el('strong', null, state.cart[id] + '× '));
+      p.appendChild(el('strong', null, items[id] + '× '));
       p.appendChild(document.createTextNode(ITEMS[id].name));
       t.appendChild(p);
     });
@@ -247,12 +260,21 @@
     // Comanda da mesa
     ids.forEach(function (id) {
       if (!state.tab[id]) state.order.push(id);
-      state.tab[id] = (state.tab[id] || 0) + state.cart[id];
+      state.tab[id] = (state.tab[id] || 0) + items[id];
     });
     state.rounds++;
-    track('demo_order_complete', { round: state.rounds, items: cartCount() });
-    state.cart = {};
+    state.last = items;
     state.closing = false;
+    state.moving = false;
+    track('demo_order_complete', { round: state.rounds, items: count });
+    return t;
+  }
+
+  sendBtn.addEventListener('click', function () {
+    if (!cartCount() || state.paid) return;
+    var t = sendRound(state.cart);
+    state.cart = {};
+    state.compare = null;
     renderMenu();
     renderSend();
     renderTab();
@@ -263,6 +285,82 @@
       t.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' });
     }
   });
+
+  /* --- Mais uma rodada e troca de mesa, com a comanda antes e depois --- */
+  function snapshot() {
+    return {
+      table: state.table,
+      rounds: state.rounds,
+      items: state.order.map(function (id) { return state.tab[id] + '× ' + ITEMS[id].name; }),
+      total: tabTotal()
+    };
+  }
+  function focusTab(key) {
+    var n = tabEl.querySelector('[data-k="' + key + '"]');
+    if (n) n.focus({ preventScroll: true });
+  }
+  function action(text, key, cls, onClick) {
+    var b = el('button', 'btn ' + cls + ' tab-card__close', text);
+    b.type = 'button';
+    b.setAttribute('data-k', key);
+    b.addEventListener('click', onClick);
+    return b;
+  }
+  function repeatRound() {
+    var before = snapshot();
+    sendRound(state.last);
+    state.compare = { before: before, after: snapshot() };
+    if (typeof window.soTrack === 'function') window.soTrack('demo_step', { demo: 'bar', step: 'mais_uma_rodada' });
+    renderTab();
+    renderSend();
+    focusTab('round');
+  }
+  function moveTo(table) {
+    var before = snapshot();
+    state.table = table;
+    state.moving = false;
+    state.compare = { before: before, after: snapshot() };
+    track('demo_step', { demo: 'bar', step: 'mudar_mesa' });
+    renderTable();
+    kdsEl.querySelectorAll('.kds-ticket:not(.kds-ticket--old) .mono').forEach(function (m) {
+      m.textContent = m.textContent.replace(/^Mesa \d+/, 'Mesa ' + table);
+    });
+    renderTab();
+    focusTab('move');
+  }
+  function renderCompare() {
+    var box = el('div', 'tab-compare');
+    [['Antes', state.compare.before], ['Depois', state.compare.after]].forEach(function (c) {
+      var col = el('div');
+      col.appendChild(el('p', 'split__label', c[0] + ': Mesa ' + c[1].table));
+      c[1].items.forEach(function (line) { col.appendChild(el('p', null, line)); });
+      col.appendChild(el('p', 'tab-compare__total', brl(c[1].total)));
+      box.appendChild(col);
+    });
+    return box;
+  }
+  function renderActions() {
+    tabEl.appendChild(action('Mandar mais uma rodada igual', 'round', 'btn--outline', repeatRound));
+    tabEl.appendChild(action('Mudar de mesa', 'move', 'btn--outline', function () {
+      state.moving = !state.moving;
+      renderTab();
+      focusTab(state.moving ? 'to' : 'move');
+    }));
+    if (state.moving) {
+      var opts = el('div', 'split__opts');
+      opts.setAttribute('role', 'group');
+      opts.setAttribute('aria-label', 'Para qual mesa');
+      [4, 9, 12, 15].filter(function (n) { return n !== state.table; }).forEach(function (n, i) {
+        var b = el('button', 'split__opt split__opt--wide', 'Mesa ' + n);
+        b.type = 'button';
+        if (!i) b.setAttribute('data-k', 'to');
+        b.addEventListener('click', function () { moveTo(n); });
+        opts.appendChild(b);
+      });
+      tabEl.appendChild(opts);
+    }
+    if (state.compare) tabEl.appendChild(renderCompare());
+  }
 
   /* --- Comanda + fechamento --- */
   function renderTab() {
@@ -286,12 +384,13 @@
     if (state.paid) {
       var paid = el('div', 'tab-card__paid');
       paid.appendChild(svgIcon('b-check'));
-      paid.appendChild(document.createTextNode('Conta paga · Mesa 12 liberada'));
+      paid.appendChild(document.createTextNode('Conta paga · Mesa ' + state.table + ' liberada'));
       tabEl.appendChild(paid);
       return;
     }
 
     if (!state.closing) {
+      renderActions();
       var close = el('button', 'btn btn--primary tab-card__close', 'Fechar conta');
       close.type = 'button';
       close.addEventListener('click', function () {
@@ -323,11 +422,22 @@
     });
     split.appendChild(opts);
 
-    var each = el('p', 'split__each');
-    var per = Math.ceil((tabTotal() / state.people) * 100) / 100;
-    each.appendChild(document.createTextNode(state.people === 1 ? 'Total: ' : 'Cada um paga '));
-    each.appendChild(el('strong', null, brl(per)));
-    split.appendChild(each);
+    /* Em centavos: a soma das partes é sempre igual ao total. */
+    var cents = Math.round(tabTotal() * 100);
+    var base = Math.floor(cents / state.people);
+    var rest = cents - base * state.people;
+    function line(text, value) {
+      var p = el('p', 'split__each');
+      p.appendChild(document.createTextNode(text));
+      p.appendChild(el('strong', null, brl(value / 100)));
+      split.appendChild(p);
+    }
+    if (state.people === 1) line('Total: ', cents);
+    else if (!rest) line('Cada um paga ', base);
+    else {
+      line(rest === 1 ? '1 pessoa paga 1 centavo a mais: ' : rest + ' pessoas pagam 1 centavo a mais: ', base + 1);
+      line(state.people - rest === 1 ? '1 pessoa paga ' : (state.people - rest) + ' pessoas pagam ', base);
+    }
 
     var pay = el('button', 'btn btn--primary split__pay', 'Pagar com Pix ou cartão');
     pay.type = 'button';

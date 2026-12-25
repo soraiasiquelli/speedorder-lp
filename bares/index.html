@@ -351,7 +351,18 @@
                 <button type="button" class="qm-send qm-send--btn" id="bd-send" disabled>Escolha os itens da rodada</button>
               </div>
             </div>
-            <noscript><p class="bar-demo__noscript">Ative o JavaScript para usar a demonstração.</p></noscript>
+            <noscript>
+              <figure class="screen">
+                <div class="screen__head">Comanda <span>Exemplo ilustrativo</span></div>
+                <ul class="ticket">
+                  <li><span>Antes: Mesa 12, 1 rodada</span></li>
+                  <li><span>2× Chopp Pilsen 300ml</span><span>R$ 25,80</span></li>
+                  <li class="ticket__total"><span>Depois: Mesa 4, 2 rodadas</span></li>
+                  <li><span>4× Chopp Pilsen 300ml</span><span>R$ 51,60</span></li>
+                </ul>
+              </figure>
+              <p class="bar-demo__noscript">Ative o JavaScript para usar a demonstração.</p>
+            </noscript>
           </div>
 
           <!-- Painel do bar -->
@@ -372,7 +383,7 @@
                 </div>
               </div>
               <div class="bar-panel__col">
-                <p class="bar-panel__label">Comanda · Mesa 12</p>
+                <p class="bar-panel__label" id="bd-tab-label">Comanda · Mesa 12</p>
                 <div class="tab-card" id="bd-tab" aria-live="polite">
                   <p class="tab-card__empty">A comanda da mesa aparece aqui conforme os pedidos chegam.</p>
                 </div>
@@ -384,7 +395,7 @@
         <div class="bar-demo__after" id="bd-after" hidden>
           <p><strong>Foi isso:</strong> pedido pela mesa, rodada na produção, comanda atualizada e conta dividida, sem papel e sem esperar o garçom.</p>
           <div class="bar-demo__after-actions">
-            <a href="#comecar" class="btn btn--primary" data-track="cta_click" data-cta="demo_testar">Quero isso no meu bar</a>
+            <a href="#comecar" class="btn btn--primary" data-track="cta_click" data-cta="demo_testar">Agendar demonstração</a>
             <button type="button" class="btn btn--outline" id="bd-restart" data-track="cta_click" data-cta="demo_recomecar"><svg class="ico" aria-hidden="true"><use href="#b-refresh"/></svg>Recomeçar</button>
           </div>
         </div>
@@ -435,6 +446,7 @@
           <h2 id="planos-titulo" class="section-heading__title">Planos para bar</h2>
           <p>Valores por mês. A nota fiscal (NFC&#8209;e) faz parte do Full Speed.</p>
         </div>
+        <div class="chooser" id="escolher-plano" hidden></div>
         <div class="plans">
           <article class="plan">
             <p class="plan__badge"></p>
@@ -711,5 +723,6 @@
   <script src="/menu.js" defer></script>
   <script src="/ai-whatsapp/ai.js" defer></script>
   <script src="/bares/bar.js" defer></script>
+  <script src="/demo.js" defer></script>
 </body>
 </html>

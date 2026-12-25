@@ -256,7 +256,7 @@
           <p class="hero__subtitle">Com o SpeedOrder, o cliente vê o cardápio digital no celular, pede pelo QR Code ou no balcão, e o pedido vai direto para a chapa. O caixa fecha integrado e o WhatsApp do delivery é atendido pela IA.</p>
           <div class="hero__actions">
             <a href="#comecar" class="btn btn--primary btn--lg" data-track="cta_click" data-cta="hero_testar">Agendar demonstração</a>
-            <a href="#como-funciona" class="btn btn--outline btn--lg" data-track="cta_click" data-cta="hero_como_funciona">Ver como funciona</a>
+            <a href="#demonstracao" class="btn btn--outline btn--lg" data-track="cta_click" data-cta="hero_como_funciona">Ver como funciona</a>
           </div>
           <p class="hero__note">Cliente não instala aplicativo. Nossa equipe faz a configuração inicial.</p>
         </div>
@@ -289,6 +289,26 @@
           <li><h3>Caixa que não fecha</h3><p>Dinheiro, Pix e cartão misturados, sangria sem registro e diferença no fim do dia.</p></li>
           <li><h3>Insumo que acaba no meio do turno</h3><p>O pão ou o queijo acabam e ninguém percebeu a tempo de repor.</p></li>
         </ul>
+      </div>
+    </section>
+
+    <section class="section" id="demonstracao" aria-labelledby="demo-titulo">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="demo-titulo" class="section-heading__title">Sem tomate, por favor</h2>
+          <p class="demo-do">Tire e acrescente ingredientes e envie o lanche para a chapa.</p>
+        </div>
+        <div id="demo">
+          <figure class="screen demo-narrow">
+            <div class="screen__head">Chapa <span>Exemplo ilustrativo</span></div>
+            <ul class="ticket">
+              <li><span>1 X-Salada</span><span>R$ 22,00</span></li>
+              <li><strong>SEM tomate</strong></li>
+              <li><strong>COM bacon</strong><span>R$ 4,00</span></li>
+              <li class="ticket__total"><span>Total</span><span>R$ 26,00</span></li>
+            </ul>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -376,6 +396,7 @@
           <h2 id="planos-titulo" class="section-heading__title">Planos para lanchonete</h2>
           <p>Valores por mês. A nota fiscal (NFC&#8209;e) faz parte do Full Speed.</p>
         </div>
+        <div class="chooser" id="escolher-plano" hidden></div>
         <div class="plans">
           <article class="plan">
             <p class="plan__badge"></p>
@@ -626,5 +647,7 @@
   <script src="/menu.js" defer></script>
   <script src="/ai-whatsapp/ai.js" defer></script>
   <script src="/bares/bar.js" defer></script>
+  <script src="/demo.js" defer></script>
+  <script src="/demos/lanchonetes.js" defer></script>
 </body>
 </html>

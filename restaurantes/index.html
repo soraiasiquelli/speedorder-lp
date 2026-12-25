@@ -257,7 +257,7 @@
           <p class="hero__subtitle">O SpeedOrder junta cardápio digital com QR Code, app do garçom, painel da cozinha (KDS) e PDV num só lugar. O cliente pede da mesa ou com o garçom, a cozinha recebe na ordem certa e a conta fecha sem fila no caixa.</p>
           <div class="hero__actions">
             <a href="#comecar" class="btn btn--primary btn--lg" data-track="cta_click" data-cta="hero_testar">Agendar demonstração</a>
-            <a href="#como-funciona" class="btn btn--outline btn--lg" data-track="cta_click" data-cta="hero_como_funciona">Ver como funciona</a>
+            <a href="#demonstracao" class="btn btn--outline btn--lg" data-track="cta_click" data-cta="hero_como_funciona">Ver como funciona</a>
           </div>
           <p class="hero__note">Cliente não instala aplicativo. Nossa equipe faz a configuração inicial.</p>
         </div>
@@ -290,6 +290,30 @@
           <li><h3>Fila para pagar</h3><p>No fim do almoço todo mundo quer pagar ao mesmo tempo, e a divisão da conta trava o caixa.</p></li>
           <li><h3>Decisão no escuro</h3><p>Qual prato vende mais, qual horário lota, quanto rende cada garçom? Sem dados, o cardápio muda no palpite.</p></li>
         </ul>
+      </div>
+    </section>
+
+    <section class="section" id="demonstracao" aria-labelledby="demo-titulo">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="demo-titulo" class="section-heading__title">Da mesa à conta</h2>
+          <p class="demo-do">Escolha o que cada pessoa da mesa 8 vai pedir, envie e divida a conta.</p>
+        </div>
+        <div id="demo">
+          <figure class="screen demo-narrow">
+            <div class="screen__head">Conta · Mesa 8 <span>Exemplo ilustrativo</span></div>
+            <ul class="ticket">
+              <li><span>Filé à parmegiana (P1)</span><span>R$ 68,00</span></li>
+              <li><span>Risoto de cogumelos (P2)</span><span>R$ 59,00</span></li>
+              <li><span>Água com gás (P2)</span><span>R$ 6,95</span></li>
+              <li class="ticket__total"><span>Total</span><span>R$ 133,95</span></li>
+              <li><span>Partes iguais: pessoa 1 (1 centavo a mais)</span><span>R$ 66,98</span></li>
+              <li><span>Partes iguais: pessoa 2</span><span>R$ 66,97</span></li>
+              <li class="ticket__total"><span>Cada um o que pediu: P1</span><span>R$ 68,00</span></li>
+              <li><span>Cada um o que pediu: P2</span><span>R$ 65,95</span></li>
+            </ul>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -380,6 +404,7 @@
           <h2 id="planos-titulo" class="section-heading__title">Planos para restaurante</h2>
           <p>Valores por mês. A nota fiscal (NFC&#8209;e) faz parte do Full Speed.</p>
         </div>
+        <div class="chooser" id="escolher-plano" hidden></div>
         <div class="plans">
           <article class="plan">
             <p class="plan__badge"></p>
@@ -630,5 +655,7 @@
   <script src="/menu.js" defer></script>
   <script src="/ai-whatsapp/ai.js" defer></script>
   <script src="/bares/bar.js" defer></script>
+  <script src="/demo.js" defer></script>
+  <script src="/demos/restaurantes.js" defer></script>
 </body>
 </html>

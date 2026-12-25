@@ -46,6 +46,10 @@
 .split__opt[aria-pressed="true"] { border-color: var(--color-black); background: var(--color-black); color: #FFFFFF; }
 .split__each strong { font-size: 1.25rem; }
 
+.split__opt--wide { width: auto; min-width: 44px; padding-inline: 0.75rem; }
+.tab-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 0.9rem; padding-top: 0.75rem; border-top: 1px dashed var(--gray-300); font-size: 0.875rem; }
+.tab-compare__total { font-weight: 700; color: var(--color-black); }
+
 .bar-demo__after { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--gray-300); }
 .bar-demo__after[hidden] { display: none; }
 .bar-demo__after-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }

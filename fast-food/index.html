@@ -256,7 +256,7 @@
           <p class="hero__subtitle">No fast food, segundos contam. O SpeedOrder coloca o pedido nas mãos do cliente com o QR Code, organiza a cozinha no KDS, fecha a venda no PDV e mostra os números de cada unidade em tempo real.</p>
           <div class="hero__actions">
             <a href="#comecar" class="btn btn--primary btn--lg" data-track="cta_click" data-cta="hero_testar">Agendar demonstração</a>
-            <a href="#como-funciona" class="btn btn--outline btn--lg" data-track="cta_click" data-cta="hero_como_funciona">Ver como funciona</a>
+            <a href="#demonstracao" class="btn btn--outline btn--lg" data-track="cta_click" data-cta="hero_como_funciona">Ver como funciona</a>
           </div>
           <p class="hero__note">Cliente não instala aplicativo. Nossa equipe faz a configuração inicial.</p>
         </div>
@@ -289,6 +289,27 @@
           <li><h3>Unidades sem visão central</h3><p>Cada loja tem os seus números num lugar diferente, e comparar desempenho vira trabalho manual.</p></li>
           <li><h3>Ingrediente acabando no pico</h3><p>O pão ou a batata congelada acabam no meio do almoço e ninguém percebeu antes.</p></li>
         </ul>
+      </div>
+    </section>
+
+    <section class="section" id="demonstracao" aria-labelledby="demo-titulo">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="demo-titulo" class="section-heading__title">Hora do pico</h2>
+          <p class="demo-do">Cinco pedidos parados há tempos diferentes: toque no que deve sair primeiro.</p>
+        </div>
+        <div id="demo">
+          <figure class="screen demo-narrow">
+            <div class="screen__head">Fila por tempo de espera <span>Exemplo ilustrativo</span></div>
+            <ul class="ticket">
+              <li><span>#42 Batata média e milk-shake</span><span>11 min, preparando</span></li>
+              <li><span>#45 Combo frango e refrigerante</span><span>9 min</span></li>
+              <li><span>#43 Combo frango</span><span>7 min</span></li>
+              <li><span>#41 Combo clássico</span><span>4 min</span></li>
+              <li><span>#44 2 combos clássicos</span><span>2 min</span></li>
+            </ul>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -376,6 +397,7 @@
           <h2 id="planos-titulo" class="section-heading__title">Planos para fast food</h2>
           <p>Valores por mês. A nota fiscal (NFC&#8209;e) faz parte do Full Speed.</p>
         </div>
+        <div class="chooser" id="escolher-plano" hidden></div>
         <div class="plans">
           <article class="plan">
             <p class="plan__badge"></p>
@@ -626,5 +648,7 @@
   <script src="/menu.js" defer></script>
   <script src="/ai-whatsapp/ai.js" defer></script>
   <script src="/bares/bar.js" defer></script>
+  <script src="/demo.js" defer></script>
+  <script src="/demos/fast-food.js" defer></script>
 </body>
 </html>

@@ -256,7 +256,7 @@
           <p class="hero__subtitle">Em feira, evento ou ponto fixo, o gargalo do food truck é a janela de pedido. Com o SpeedOrder, o cliente pede e paga pelo celular enquanto espera, a cozinha recebe no KDS e o caixa fecha certinho no fim do dia.</p>
           <div class="hero__actions">
             <a href="#comecar" class="btn btn--primary btn--lg" data-track="cta_click" data-cta="hero_testar">Agendar demonstração</a>
-            <a href="#como-funciona" class="btn btn--outline btn--lg" data-track="cta_click" data-cta="hero_como_funciona">Ver como funciona</a>
+            <a href="#demonstracao" class="btn btn--outline btn--lg" data-track="cta_click" data-cta="hero_como_funciona">Ver como funciona</a>
           </div>
           <p class="hero__note">Cliente não instala aplicativo. Nossa equipe faz a configuração inicial.</p>
         </div>
@@ -289,6 +289,27 @@
           <li><h3>Estoque limitado</h3><p>No food truck não há espaço para sobra. Saber o que está acabando faz diferença entre vender e recusar cliente.</p></li>
           <li><h3>Fechamento confuso</h3><p>No fim do evento, separar Pix, cartão e dinheiro para saber quanto realmente entrou dá trabalho.</p></li>
         </ul>
+      </div>
+    </section>
+
+    <section class="section" id="demonstracao" aria-labelledby="demo-titulo">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="demo-titulo" class="section-heading__title">Pedido pela janela</h2>
+          <p class="demo-do">Faça o pedido como cliente, troque para a tela do truck e marque pronto.</p>
+        </div>
+        <div id="demo">
+          <figure class="screen demo-narrow">
+            <div class="screen__head">Tela do pedido <span>Exemplo ilustrativo</span></div>
+            <ul class="ticket">
+              <li><span>Sua senha</span><span><strong>27</strong></span></li>
+              <li><span>1 Sanduíche de costela</span><span>R$ 32,00</span></li>
+              <li><span>1 Refrigerante lata</span><span>R$ 7,00</span></li>
+              <li class="ticket__total"><span>Total</span><span>R$ 39,00</span></li>
+              <li><span>Pronta para retirar na janela</span></li>
+            </ul>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -376,6 +397,7 @@
           <h2 id="planos-titulo" class="section-heading__title">Planos para food truck</h2>
           <p>Valores por mês. A nota fiscal (NFC&#8209;e) faz parte do Full Speed.</p>
         </div>
+        <div class="chooser" id="escolher-plano" hidden></div>
         <div class="plans">
           <article class="plan">
             <p class="plan__badge"></p>
@@ -626,5 +648,7 @@
   <script src="/menu.js" defer></script>
   <script src="/ai-whatsapp/ai.js" defer></script>
   <script src="/bares/bar.js" defer></script>
+  <script src="/demo.js" defer></script>
+  <script src="/demos/food-trucks.js" defer></script>
 </body>
 </html>

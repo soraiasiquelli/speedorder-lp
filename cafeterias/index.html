@@ -256,7 +256,7 @@
           <p class="hero__subtitle">Leite vegetal, sem açúcar, tamanho grande, com uma fatia de bolo. Com o SpeedOrder, o cliente pede pelo cardápio digital no celular, as variações chegam escritas ao preparo e o balcão fica livre para quem está com pressa.</p>
           <div class="hero__actions">
             <a href="#comecar" class="btn btn--primary btn--lg" data-track="cta_click" data-cta="hero_testar">Agendar demonstração</a>
-            <a href="#como-funciona" class="btn btn--outline btn--lg" data-track="cta_click" data-cta="hero_como_funciona">Ver como funciona</a>
+            <a href="#demonstracao" class="btn btn--outline btn--lg" data-track="cta_click" data-cta="hero_como_funciona">Ver como funciona</a>
           </div>
           <p class="hero__note">Cliente não instala aplicativo. Nossa equipe faz a configuração inicial.</p>
         </div>
@@ -289,6 +289,28 @@
           <li><h3>Tarde vazia</h3><p>A manhã lota e o meio da tarde fica parado, sem uma forma simples de criar promoção de horário.</p></li>
           <li><h3>Insumo que acaba</h3><p>Leite vegetal ou o grão especial acabam no meio do dia sem aviso.</p></li>
         </ul>
+      </div>
+    </section>
+
+    <section class="section" id="demonstracao" aria-labelledby="demo-titulo">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="demo-titulo" class="section-heading__title">Monte a bebida</h2>
+          <p class="demo-do">Escolha café, tamanho, leite e extra, e envie para o barista.</p>
+        </div>
+        <div id="demo">
+          <figure class="screen demo-narrow">
+            <div class="screen__head">Etiqueta do barista <span>Exemplo ilustrativo</span></div>
+            <ul class="ticket">
+              <li><span>Mesa 3</span></li>
+              <li><span>Café: Latte</span></li>
+              <li><span>Tamanho: Médio</span></li>
+              <li><span>Leite: Aveia</span></li>
+              <li><span>Extra: Chantilly</span></li>
+              <li class="ticket__total"><span>Total</span><span>R$ 21,50</span></li>
+            </ul>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -376,6 +398,7 @@
           <h2 id="planos-titulo" class="section-heading__title">Planos para cafeteria</h2>
           <p>Valores por mês. A nota fiscal (NFC&#8209;e) faz parte do Full Speed.</p>
         </div>
+        <div class="chooser" id="escolher-plano" hidden></div>
         <div class="plans">
           <article class="plan">
             <p class="plan__badge"></p>
@@ -626,5 +649,7 @@
   <script src="/menu.js" defer></script>
   <script src="/ai-whatsapp/ai.js" defer></script>
   <script src="/bares/bar.js" defer></script>
+  <script src="/demo.js" defer></script>
+  <script src="/demos/cafeterias.js" defer></script>
 </body>
 </html>
