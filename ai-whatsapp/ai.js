@@ -235,14 +235,14 @@
   var MEAL_MIXES = ['Frango grelhado', 'Bife acebolado', 'Strogonoff de carne'];
 
   var ALL_SIDES = {
-    coca2l: { name: 'Coca-Cola 2L', price: 14, icon: '🥤', say: 'Manda uma Coca 2L também' },
-    guarana2l: { name: 'Guaraná 2L', price: 12, icon: '🥤', say: 'Põe um Guaraná 2L' },
-    batata: { name: 'Batata frita', price: 18, icon: '🍟', say: 'Uma batata frita também' },
-    cocalata: { name: 'Coca-Cola lata', price: 7, icon: '🥤', say: 'E uma Coca lata' },
-    brigadeiros6: { name: 'Caixa com 6 brigadeiros', price: 24, icon: '🍫', say: 'Quero uma caixa de brigadeiros também' },
-    vela: { name: 'Vela de aniversário', price: 5, icon: '🕯️', say: 'Coloca uma vela também' },
-    suco: { name: 'Suco 500ml', price: 8, icon: '🧃', say: 'Um suco também' },
-    pudim: { name: 'Pudim individual', price: 9, icon: '🍮', say: 'Quero um pudim também' }
+    coca2l: { name: 'Coca-Cola 2L', price: 14, say: 'Manda uma Coca 2L também' },
+    guarana2l: { name: 'Guaraná 2L', price: 12, say: 'Põe um Guaraná 2L' },
+    batata: { name: 'Batata frita', price: 18, say: 'Uma batata frita também' },
+    cocalata: { name: 'Coca-Cola lata', price: 7, say: 'E uma Coca lata' },
+    brigadeiros6: { name: 'Caixa com 6 brigadeiros', price: 24, say: 'Quero uma caixa de brigadeiros também' },
+    vela: { name: 'Vela de aniversário', price: 5, say: 'Coloca uma vela também' },
+    suco: { name: 'Suco 500ml', price: 8, say: 'Um suco também' },
+    pudim: { name: 'Pudim individual', price: 9, say: 'Quero um pudim também' }
   };
 
   var SIZE_LABEL = { G: 'Grande', M: 'Média' };
@@ -255,14 +255,14 @@
       sides: ['coca2l', 'batata'],
       menu: ['pizzas', 'burgers'],
       start: [
-        { label: '🍕 Pedir uma pizza', say: 'Oi! Quero pedir uma pizza', go: 'pizzaFlavor' },
-        { label: '🍔 Pedir um hambúrguer', say: 'Quero um hambúrguer', go: 'burgerItem' },
-        { label: '📋 Ver o cardápio', say: 'Me manda o cardápio?', go: 'menu' },
-        { label: '👤 Falar com atendente', say: 'Prefiro falar com uma pessoa', go: 'human' }
+        { label: 'Pedir uma pizza', say: 'Oi! Quero pedir uma pizza', go: 'pizzaFlavor' },
+        { label: 'Pedir um hambúrguer', say: 'Quero um hambúrguer', go: 'burgerItem' },
+        { label: 'Ver o cardápio', say: 'Me manda o cardápio?', go: 'menu' },
+        { label: 'Falar com atendente', say: 'Prefiro falar com uma pessoa', go: 'human' }
       ],
       more: [
-        { label: '🍕 Pizza', say: 'Uma pizza', go: 'pizzaFlavor' },
-        { label: '🍔 Hambúrguer', say: 'Um hambúrguer', go: 'burgerItem' }
+        { label: 'Pizza', say: 'Uma pizza', go: 'pizzaFlavor' },
+        { label: 'Hambúrguer', say: 'Um hambúrguer', go: 'burgerItem' }
       ],
       moreQuestion: 'Claro! Pizza ou hambúrguer?'
     },
@@ -271,14 +271,14 @@
       sides: ['coca2l', 'guarana2l'],
       menu: ['pizzas'],
       start: [
-        { label: '🍕 Pedir uma pizza', say: 'Oi! Quero pedir uma pizza', go: 'pizzaFlavor' },
-        { label: '🌗 Pizza meio a meio', say: 'Quero uma pizza meio a meio', go: 'halfFlavors' },
-        { label: '📋 Ver o cardápio', say: 'Me manda o cardápio?', go: 'menu' },
-        { label: '👤 Falar com atendente', say: 'Prefiro falar com uma pessoa', go: 'human' }
+        { label: 'Pedir uma pizza', say: 'Oi! Quero pedir uma pizza', go: 'pizzaFlavor' },
+        { label: 'Pizza meio a meio', say: 'Quero uma pizza meio a meio', go: 'halfFlavors' },
+        { label: 'Ver o cardápio', say: 'Me manda o cardápio?', go: 'menu' },
+        { label: 'Falar com atendente', say: 'Prefiro falar com uma pessoa', go: 'human' }
       ],
       more: [
-        { label: '🍕 Um sabor', say: 'Mais uma pizza', go: 'pizzaFlavor' },
-        { label: '🌗 Meio a meio', say: 'Mais uma, meio a meio', go: 'halfFlavors' }
+        { label: 'Um sabor', say: 'Mais uma pizza', go: 'pizzaFlavor' },
+        { label: 'Meio a meio', say: 'Mais uma, meio a meio', go: 'halfFlavors' }
       ],
       moreQuestion: 'Claro! Vai ser de um sabor ou meio a meio?'
     },
@@ -287,14 +287,14 @@
       sides: ['batata', 'cocalata'],
       menu: ['burgers'],
       start: [
-        { label: '🍔 Pedir um lanche', say: 'Oi! Quero pedir um lanche', go: 'burgerItem' },
-        { label: '🍟 Pedir um combo', say: 'Quero um combo', go: 'comboItem' },
-        { label: '📋 Ver o cardápio', say: 'Me manda o cardápio?', go: 'menu' },
-        { label: '👤 Falar com atendente', say: 'Prefiro falar com uma pessoa', go: 'human' }
+        { label: 'Pedir um lanche', say: 'Oi! Quero pedir um lanche', go: 'burgerItem' },
+        { label: 'Pedir um combo', say: 'Quero um combo', go: 'comboItem' },
+        { label: 'Ver o cardápio', say: 'Me manda o cardápio?', go: 'menu' },
+        { label: 'Falar com atendente', say: 'Prefiro falar com uma pessoa', go: 'human' }
       ],
       more: [
-        { label: '🍔 Lanche', say: 'Mais um lanche', go: 'burgerItem' },
-        { label: '🍟 Combo', say: 'Mais um combo', go: 'comboItem' }
+        { label: 'Lanche', say: 'Mais um lanche', go: 'burgerItem' },
+        { label: 'Combo', say: 'Mais um combo', go: 'comboItem' }
       ],
       moreQuestion: 'Claro! Lanche avulso ou combo?'
     },
@@ -303,14 +303,14 @@
       sides: ['brigadeiros6', 'vela'],
       menu: ['cakes', 'sweets'],
       start: [
-        { label: '🎂 Pedir um bolo', say: 'Oi! Quero pedir um bolo', go: 'cakeFlavor' },
-        { label: '🧁 Doces e tortas', say: 'Quero ver os doces e as tortas', go: 'sweetItem' },
-        { label: '📋 Ver o cardápio', say: 'Me manda o cardápio?', go: 'menu' },
-        { label: '👤 Bolo sob medida', say: 'Quero um bolo diferente, sob medida', go: 'human' }
+        { label: 'Pedir um bolo', say: 'Oi! Quero pedir um bolo', go: 'cakeFlavor' },
+        { label: 'Doces e tortas', say: 'Quero ver os doces e as tortas', go: 'sweetItem' },
+        { label: 'Ver o cardápio', say: 'Me manda o cardápio?', go: 'menu' },
+        { label: 'Bolo sob medida', say: 'Quero um bolo diferente, sob medida', go: 'human' }
       ],
       more: [
-        { label: '🎂 Bolo', say: 'Mais um bolo', go: 'cakeFlavor' },
-        { label: '🧁 Doces e tortas', say: 'Mais doces', go: 'sweetItem' }
+        { label: 'Bolo', say: 'Mais um bolo', go: 'cakeFlavor' },
+        { label: 'Doces e tortas', say: 'Mais doces', go: 'sweetItem' }
       ],
       moreQuestion: 'Claro! Bolo ou doces e tortas?'
     },
@@ -319,12 +319,12 @@
       sides: ['suco', 'pudim'],
       menu: ['meals'],
       start: [
-        { label: '🍱 Pedir uma marmita', say: 'Oi! Quero pedir uma marmita', go: 'mealSize' },
-        { label: '📋 Prato do dia', say: 'O que tem de prato do dia?', go: 'menu' },
-        { label: '👤 Falar com atendente', say: 'Prefiro falar com uma pessoa', go: 'human' }
+        { label: 'Pedir uma marmita', say: 'Oi! Quero pedir uma marmita', go: 'mealSize' },
+        { label: 'Prato do dia', say: 'O que tem de prato do dia?', go: 'menu' },
+        { label: 'Falar com atendente', say: 'Prefiro falar com uma pessoa', go: 'human' }
       ],
       more: [
-        { label: '🍱 Outra marmita', say: 'Mais uma marmita', go: 'mealSize' }
+        { label: 'Outra marmita', say: 'Mais uma marmita', go: 'mealSize' }
       ],
       moreQuestion: 'Claro! Vai ser mais uma marmita?'
     }
@@ -461,7 +461,7 @@
     if (state.mode) line('Total', brl(subtotal() + state.fee), 'cart__total');
     cartEl.appendChild(totals);
     if (state.mode) {
-      cartEl.appendChild(el('p', 'cart__meta', state.mode === 'delivery' ? '🛵 Entrega · ' + DELIVERY.bairro : '🏪 Retirada no balcão'));
+      cartEl.appendChild(el('p', 'cart__meta', state.mode === 'delivery' ? 'Entrega · ' + DELIVERY.bairro : 'Retirada no balcão'));
     }
   }
 
@@ -594,51 +594,51 @@
   }
 
   function restartOption() {
-    return { label: '🔄 Recomeçar simulação', go: 'start', action: resetState, primary: true };
+    return { label: 'Recomeçar simulação', go: 'start', action: resetState, primary: true };
   }
 
   /* --- Roteiro da conversa --- */
   var STEPS = {
     start: function () {
       return {
-        say: ['Olá! 👋 Aqui é o atendimento automático da ' + SEG.store + '.\nPosso anotar seu pedido ou te mandar o cardápio. O que você prefere?'],
+        say: ['Olá! Aqui é o atendimento automático da ' + SEG.store + '.\nPosso anotar seu pedido ou te mandar o cardápio. O que você prefere?'],
         options: SEG.start
       };
     },
 
     menu: function () {
-      var parts = ['📋 Cardápio'];
+      var parts = ['Cardápio'];
       if (SEG.menu.indexOf('pizzas') !== -1) {
-        parts.push('🍕 PIZZAS (média / grande)\n' + Object.keys(PIZZAS).map(function (k) {
+        parts.push('PIZZAS (média / grande)\n' + Object.keys(PIZZAS).map(function (k) {
           return '• ' + PIZZAS[k].name + ': ' + brl(PIZZAS[k].price.M) + ' / ' + brl(PIZZAS[k].price.G);
         }).join('\n') + (SEGMENT === 'pizzaria' ? '\nMeio a meio: vale o sabor de maior valor\nBorda recheada: +' + brl(BORDA_PRICE) : ''));
       }
       if (SEG.menu.indexOf('burgers') !== -1) {
-        parts.push('🍔 LANCHES\n' + Object.keys(BURGERS).map(function (k) {
+        parts.push('LANCHES\n' + Object.keys(BURGERS).map(function (k) {
           return '• ' + BURGERS[k].name + ': ' + brl(BURGERS[k].price);
         }).join('\n') + (SEGMENT === 'hamburgueria' ? '\nCombo (batata + refri lata): +' + brl(COMBO_PRICE) : ''));
       }
       if (SEG.menu.indexOf('cakes') !== -1) {
-        parts.push('🎂 BOLOS (pequeno / médio / grande)\n' + Object.keys(CAKES).map(function (k) {
+        parts.push('BOLOS (pequeno / médio / grande)\n' + Object.keys(CAKES).map(function (k) {
           var p = CAKES[k].price;
           return '• ' + CAKES[k].name + ': ' + brl(p.P) + ' / ' + brl(p.M) + ' / ' + brl(p.G);
         }).join('\n') + '\nMensagem no bolo: é só me dizer o que escrever');
       }
       if (SEG.menu.indexOf('sweets') !== -1) {
-        parts.push('🧁 DOCES E TORTAS\n' + Object.keys(SWEETS).map(function (k) {
+        parts.push('DOCES E TORTAS\n' + Object.keys(SWEETS).map(function (k) {
           return '• ' + SWEETS[k].name + ': ' + brl(SWEETS[k].price);
         }).join('\n'));
       }
       if (SEG.menu.indexOf('meals') !== -1) {
-        parts.push('🍱 MARMITAS DO DIA\n' + Object.keys(MEAL_SIZES).map(function (k) {
+        parts.push('MARMITAS DO DIA\n' + Object.keys(MEAL_SIZES).map(function (k) {
           return '• ' + MEAL_SIZES[k].label + ': ' + brl(MEAL_SIZES[k].price);
         }).join('\n') + '\n\nMisturas de hoje:\n' + MEAL_MIXES.map(function (m) { return '• ' + m; }).join('\n'));
       }
       var sidesLabel = { hamburgueria: 'ACOMPANHAMENTOS', pizzaria: 'BEBIDAS', confeitaria: 'EXTRAS', marmitaria: 'BEBIDA E SOBREMESA' }[SEGMENT] || 'ACOMPANHAMENTOS';
-      parts.push('🥤 ' + sidesLabel + '\n' +
+      parts.push('' + sidesLabel + '\n' +
         SEG.sides.map(function (k) { return '• ' + ALL_SIDES[k].name + ': ' + brl(ALL_SIDES[k].price); }).join('\n'));
       return {
-        say: [parts.join('\n\n'), 'É só me dizer o que vai querer 😉'],
+        say: [parts.join('\n\n'), 'É só me dizer o que vai querer '],
         options: SEG.start.filter(function (o) { return o.go !== 'menu' && o.go !== 'human'; })
       };
     },
@@ -905,16 +905,16 @@
         var already = state.cart.some(function (it) { return it.name === side.name; });
         if (already) return;
         options.push({
-          label: side.icon + ' ' + side.name,
+          label: side.name,
           say: side.say,
           go: 'added',
           action: function () { state.cart.push({ name: side.name, obs: '', price: side.price }); }
         });
       });
-      options.push({ label: '➕ Outro item', say: 'Quero mais um item', go: 'pickMore' });
-      options.push({ label: '✔ Só isso', say: 'Só isso', go: 'fulfillment', primary: true });
+      options.push({ label: 'Outro item', say: 'Quero mais um item', go: 'pickMore' });
+      options.push({ label: 'Só isso', say: 'Só isso', go: 'fulfillment', primary: true });
       return {
-        say: ['Coloquei no pedido ✅\n' + itemLine(last) + ': ' + brl(last.price) + '\n\nQuer adicionar mais alguma coisa?'],
+        say: ['Coloquei no pedido \n' + itemLine(last) + ': ' + brl(last.price) + '\n\nQuer adicionar mais alguma coisa?'],
         options: options
       };
     },
@@ -928,11 +928,11 @@
         say: ['Vai ser entrega ou retirada no balcão?'],
         options: [
           {
-            label: '🛵 Entrega', say: 'Entrega, no ' + DELIVERY.bairro, go: 'summary',
+            label: 'Entrega', say: 'Entrega, no ' + DELIVERY.bairro, go: 'summary',
             action: function () { state.mode = 'delivery'; state.fee = DELIVERY.fee; }
           },
           {
-            label: '🏪 Retirada', say: 'Vou retirar no balcão', go: 'summary',
+            label: 'Retirada', say: 'Vou retirar no balcão', go: 'summary',
             action: function () { state.mode = 'pickup'; state.fee = 0; }
           }
         ]
@@ -951,9 +951,9 @@
       return {
         say: msgs,
         options: [
-          { label: '✅ Confirmar pedido', say: 'Pode confirmar!', go: 'done', primary: true },
+          { label: 'Confirmar pedido', say: 'Pode confirmar!', go: 'done', primary: true },
           {
-            label: '✏️ Alterar pedido', say: 'Quero mudar o pedido', go: 'restartOrder',
+            label: 'Alterar pedido', say: 'Quero mudar o pedido', go: 'restartOrder',
             action: function () { state.cart = []; state.mode = null; state.fee = 0; }
           }
         ]
@@ -967,13 +967,13 @@
     done: function () {
       var number = '#0' + orderSeq;
       return {
-        say: ['Pedido ' + number + ' confirmado e enviado para a cozinha ✅\nQuer pagar agora? Eu gero o Pix com QR Code aqui na conversa.'],
+        say: ['Pedido ' + number + ' confirmado e enviado para a cozinha \nQuer pagar agora? Eu gero o Pix com QR Code aqui na conversa.'],
         after: function () {
           sendToKitchen();
-          addNote('📟 Pedido ' + number + ' apareceu no painel da cozinha (simulação)');
+          addNote('Pedido ' + number + ' apareceu no painel da cozinha (simulação)');
         },
         options: [
-          { label: '💸 Pagar com Pix agora', say: 'Quero pagar com Pix', go: 'pix', primary: true },
+          { label: 'Pagar com Pix agora', say: 'Quero pagar com Pix', go: 'pix', primary: true },
           { label: 'Pagar ao receber', say: 'Pago na hora de receber', go: 'payLater' }
         ]
       };
@@ -983,18 +983,18 @@
       var total = subtotal() + state.fee;
       track('demo_pix_start');
       return {
-        say: ['Aqui está o Pix no valor de ' + brl(total) + '. É só escanear o QR Code ou copiar o código 👇'],
+        say: ['Aqui está o Pix no valor de ' + brl(total) + '. É só escanear o QR Code ou copiar o código '],
         after: function () { addPixCard(total); },
-        options: [{ label: '✅ Simular o pagamento', say: 'Pronto, paguei!', go: 'paid', primary: true }]
+        options: [{ label: 'Simular o pagamento', say: 'Pronto, paguei!', go: 'paid', primary: true }]
       };
     },
 
     paid: function () {
       return {
-        say: ['Pagamento recebido ✅ Obrigado! O pedido já está com a cozinha.'],
+        say: ['Pagamento recebido Obrigado! O pedido já está com a cozinha.'],
         after: function () {
           markPaid();
-          addNote('💸 Pagamento por Pix registrado no pedido (simulação)');
+          addNote('Pagamento por Pix registrado no pedido (simulação)');
         },
         options: [restartOption()]
       };
@@ -1002,7 +1002,7 @@
 
     payLater: function () {
       return {
-        say: ['Combinado! O pagamento fica para a hora de receber. Obrigado pela preferência! 😊'],
+        say: ['Combinado! O pagamento fica para a hora de receber. Obrigado pela preferência! '],
         options: [restartOption()]
       };
     },
@@ -1010,8 +1010,8 @@
     human: function () {
       track('demo_human_handoff');
       return {
-        say: ['Sem problemas! Vou passar sua conversa para a equipe da loja, com todo o histórico. 👤'],
-        after: function () { addNote('👤 Conversa transferida para um atendente (simulação)'); },
+        say: ['Sem problemas! Vou passar sua conversa para a equipe da loja, com todo o histórico. '],
+        after: function () { addNote('Conversa transferida para um atendente (simulação)'); },
         options: [restartOption()]
       };
     }

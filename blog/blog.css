@@ -24,8 +24,8 @@
   background: var(--color-white);
   transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
 }
-.blog-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--gray-300); }
-.blog-card__date { font-family: var(--font-mono); font-size: 0.72rem; color: var(--gray-500); }
+.blog-card:hover { border-color: var(--color-black); }
+.blog-card__date { font-size: 0.8125rem; color: var(--gray-500); }
 .blog-card h2 { margin-top: 0.6rem; font-size: 1.25rem; line-height: 1.3; }
 .blog-card h2 a::after { content: ""; position: absolute; inset: 0; }
 .blog-card { position: relative; }
@@ -60,7 +60,7 @@
   background: var(--gray-50);
   border: 1px solid var(--gray-200);
 }
-.toc__title { font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--gray-500); }
+.toc__title { font-size: 0.875rem; font-weight: 700; color: var(--gray-700); }
 .toc ol { margin-top: 0.75rem; padding-left: 1.2rem; display: grid; gap: 0.4rem; }
 .toc li { list-style: decimal; color: var(--gray-500); font-size: 0.95rem; }
 .toc a { color: var(--gray-900); }
@@ -97,6 +97,7 @@
 .post-cta p { margin-top: 0.75rem; color: var(--gray-300); }
 .post-cta__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
 .post-cta .btn--ghost { color: var(--color-white); border-color: rgba(255, 255, 255, 0.3); }
+.post-cta .btn--ghost:hover { border-color: var(--color-white); }
 
 /* 5. ANIMAÇÕES (consentimento de cookies está em /style.css) ========== */
 .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); }

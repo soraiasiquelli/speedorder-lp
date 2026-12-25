@@ -24,14 +24,14 @@
   <meta property="og:description" content="Cardápio digital com QR Code, pedido no balcão, KDS na chapa, caixa integrado e IA no WhatsApp para o delivery da lanchonete. Planos a partir de R$ 89 por mês.">
   <meta property="og:url" content="https://www.speedorder.com.br/lanchonetes">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:image" content="https://www.speedorder.com.br/assets/logo_speedorder.png">
-  <meta property="og:image:width" content="503">
-  <meta property="og:image:height" content="430">
-  <meta property="og:image:alt" content="Logo do SpeedOrder">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://www.speedorder.com.br/assets/og-lanchonetes.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SpeedOrder, sistema para restaurantes">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Sistema para lanchonete: fila andando, lanche certo e caixa fechando">
   <meta name="twitter:description" content="Cardápio digital com QR Code, pedido no balcão, KDS na chapa, caixa integrado e IA no WhatsApp para o delivery da lanchonete. Planos a partir de R$ 89 por mês.">
-  <meta name="twitter:image" content="https://www.speedorder.com.br/assets/logo_speedorder.png">
+  <meta name="twitter:image" content="https://www.speedorder.com.br/assets/og-lanchonetes.png">
 
   <!-- ============================================================
        FAVICON / FONTES / ESTILOS
@@ -117,7 +117,7 @@
           "Pedido no balcão e na mesa",
           "KDS (painel de preparo)",
           "PDV e controle de caixa",
-          "Pagamento online por Pix",
+          "Pagamento online por Pix ou cartão",
           "Controle de estoque",
           "Cupons por horário",
           "Atendimento por IA no WhatsApp"
@@ -164,7 +164,7 @@
             "name": "O cliente pode pagar pelo celular?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Pode. O cardápio digital aceita Pix, e o pagamento entra no controle de caixa."
+              "text": "Pode. O cardápio digital aceita Pix ou cartão, e o pagamento entra no controle de caixa."
             }
           },
           {
@@ -299,7 +299,7 @@
           <p>O objetivo é simples: menos gente esperando em pé e menos lanche voltando para a chapa.</p>
         </div>
         <div class="groups">
-          <div><div><p class="label">Fila no caixa</p><h3>O cliente pede e paga pelo celular</h3></div><p>Um QR Code no balcão ou nas mesas abre o cardápio digital. O cliente escolhe, paga por Pix e o pedido vai para a fila de preparo, sem passar pela fila do caixa.</p></div>
+          <div><div><p class="label">Fila no caixa</p><h3>O cliente pede e paga pelo celular</h3></div><p>Um QR Code no balcão ou nas mesas abre o cardápio digital. O cliente escolhe, paga por Pix ou cartão e o pedido vai para a fila de preparo, sem passar pela fila do caixa.</p></div>
           <div><div><p class="label">Lanche montado errado</p><h3>Observação escrita, não gritada</h3></div><p>O que o cliente tira ou acrescenta vai por escrito no pedido e aparece no KDS da chapa, na linha do lanche certo.</p></div>
           <div><div><p class="label">Cardápio desatualizado</p><h3>Muda num lugar, muda em todo lugar</h3></div><p>Preço, foto ou item esgotado são atualizados no SpeedOrder e o cardápio digital já mostra a versão nova. A IA do WhatsApp usa o mesmo cardápio.</p></div>
           <div><div><p class="label">WhatsApp parado</p><h3>A IA atende o delivery</h3></div><p>A <a href="/ai-whatsapp">SpeedOrder AI</a> responde quem chama no WhatsApp, monta o pedido, informa a taxa de entrega e manda para a chapa. Quem está no balcão continua no balcão.</p></div>
@@ -461,7 +461,7 @@
           </details>
           <details class="faq-item">
             <summary><h3>O cliente pode pagar pelo celular?</h3></summary>
-            <div class="faq-item__answer">Pode. O cardápio digital aceita Pix, e o pagamento entra no controle de caixa.</div>
+            <div class="faq-item__answer">Pode. O cardápio digital aceita Pix ou cartão, e o pagamento entra no controle de caixa.</div>
           </details>
           <details class="faq-item">
             <summary><h3>Consigo tirar do cardápio um item que acabou?</h3></summary>
@@ -494,10 +494,6 @@
       <div class="container final-cta__inner">
         <h2 id="cta-titulo" class="final-cta__title">Agende uma demonstração</h2>
         <p class="final-cta__subtitle">Deixe seu contato. Entramos em contato para entender como a sua lanchonete funciona e mostrar o SpeedOrder.</p>
-        <div class="final-cta__actions">
-          <a href="#como-funciona" class="btn btn--outline-light" data-track="cta_click" data-cta="final_como_funciona">Ver como funciona</a>
-          <a href="#lead-nome" class="btn btn--outline-light" data-track="cta_click" data-cta="final_comecar" data-focus="lead-nome">Preencher meus dados</a>
-        </div>
         <form class="lead-form" id="lead-form" action="https://formspree.io/f/xrewrnqw" method="POST" aria-label="Formulário de contato do SpeedOrder para lanchonetes">
           <div class="lead-form__row">
             <div class="lead-form__field">
@@ -530,7 +526,7 @@
               <label class="lead-form__type-option"><input type="radio" name="tipo_estabelecimento" value="Outro"><span>Outro</span></label>
             </div>
           </fieldset>
-          <input type="hidden" name="_subject" value="Novo lead — SpeedOrder para lanchonetes">
+          <input type="hidden" name="_subject" value="Novo lead: SpeedOrder para lanchonetes">
           <input type="hidden" name="produto" value="SpeedOrder para lanchonetes">
           <input type="hidden" name="segmento" value="Lanchonete">
           <input type="hidden" name="pagina" value="/lanchonetes">

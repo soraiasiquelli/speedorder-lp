@@ -11,7 +11,7 @@
   <meta name="description" content="Aprenda a reduzir filas, usar cardápio digital com QR Code, automatizar o WhatsApp e cobrar pelo Pix no seu restaurante. Guias práticos da equipe SpeedOrder.">
   <meta name="author" content="Equipe SpeedOrder">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-  <meta name="theme-color" content="#E53935">
+  <meta name="theme-color" content="#D33333">
   <link rel="canonical" href="https://www.speedorder.com.br/blog">
 
   <!-- ============================================================
@@ -32,12 +32,12 @@
   <meta name="twitter:description" content="Aprenda a reduzir filas, usar cardápio digital com QR Code, automatizar o WhatsApp e cobrar pelo Pix no seu restaurante. Guias práticos da equipe SpeedOrder.">
   <meta name="twitter:image" content="https://www.speedorder.com.br/assets/og-blog.png">
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23E53935'/><path d='M10 22 L18 22 L18 18 L22 18 L14 10 L14 14 L10 14 Z' fill='white'/></svg>">
+  <link rel="icon" type="image/svg+xml" href="/assets/logo-chapeu.svg">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/blog/blog.css">
   <script>document.documentElement.classList.add('js');</script>
@@ -167,13 +167,12 @@
 
   <header class="navbar" role="banner">
     <div class="container navbar__inner">
-      <a href="/" class="navbar__logo" aria-label="SpeedOrder — página inicial">
-        <img src="/assets/logo_speedorder-sm.png" alt="SpeedOrder" class="navbar__logo-img" width="40" height="34">
-      </a>
+      <a href="/" class="navbar__logo" aria-label="SpeedOrder, página inicial"><img src="/assets/logo-chapeu.svg" alt="" class="navbar__logo-img" width="36" height="37"><span class="brand-name">SpeedOrder</span></a>
       <nav class="navbar__nav" aria-label="Navegação principal">
         <ul class="navbar__links">
           <li><a href="/#funcionalidades">Funcionalidades</a></li>
-          <li><a href="/ai-whatsapp">SpeedOrder AI</a></li>
+          <li><a href="/#planos">Planos</a></li>
+          <li class="navbar__extra"><a href="/#faq">Dúvidas</a></li>
           <li class="nav-drop">
             <button type="button" class="nav-drop__btn">Segmentos<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
             <div class="nav-drop__panel">
@@ -201,10 +200,12 @@
             </div>
           </li>
           <li><a href="/blog">Blog</a></li>
+          <li class="navbar__only-mobile"><a href="/#comecar" data-track="cta_click" data-cta="nav_contato" class="btn btn--primary btn--full">Agendar demonstração</a></li>
         </ul>
       </nav>
       <div class="navbar__actions">
-        <a href="/#comecar" class="btn btn--primary btn--sm" data-track="cta_click" data-cta="nav_contato">Falar com a gente</a>
+        <a href="https://wa.me/5511944007513?text=Ol%C3%A1!%20Quero%20conhecer%20o%20SpeedOrder." class="btn btn--ghost btn--sm navbar__login" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="/#comecar" data-track="cta_click" data-cta="nav_contato" class="btn btn--primary btn--sm">Agendar demonstração</a>
       </div>
     </div>
   </header>
@@ -253,7 +254,7 @@
           <article class="blog-card reveal">
             <time class="blog-card__date" datetime="2026-10-18">18 de outubro de 2026</time>
             <h2><a href="/blog/quanto-custa-sistema-para-restaurante-delivery">Quanto custa um sistema para restaurante e delivery? O que pesa no preço</a></h2>
-            <p>O que define o preço de um sistema para restaurante e delivery, os planos do SpeedOrder de R$ 89 a R$ 279 por mês e como escolher o plano certo.</p>
+            <p>O que define o preço de um sistema para restaurante e delivery, os planos do SpeedOrder de R$ 89 a R$ 250 por mês e como escolher o plano certo.</p>
             <span class="blog-card__more" aria-hidden="true">Ler o artigo →</span>
           </article>
           <article class="blog-card reveal">
@@ -283,9 +284,7 @@
   <footer class="footer" id="contato" role="contentinfo">
     <div class="container footer__inner">
       <div class="footer__brand">
-        <a href="/" class="navbar__logo" aria-label="SpeedOrder — página inicial">
-          <img src="/assets/logo_speedorder-sm.png" alt="Logo SpeedOrder" class="navbar__logo-img navbar__logo-img--footer" width="35" height="30">
-        </a>
+        <a href="/" class="navbar__logo" aria-label="SpeedOrder, página inicial"><img src="/assets/logo-chapeu.svg" alt="" class="navbar__logo-img" width="36" height="37"><span class="brand-name">SpeedOrder</span></a>
         <p>Blog do SpeedOrder: guias práticos sobre cardápio digital, giro de mesas e atendimento automático para restaurantes.</p>
         <p class="footer__contact">
           <a href="mailto:contato@speedorder.com.br">contato@speedorder.com.br</a><br>
@@ -347,11 +346,12 @@
       <p>Com a sua permissão, usamos cookies do Google Analytics e, quando ativado, do Meta Pixel para medir visitas e a eficácia dos nossos anúncios. Você pode mudar isso a qualquer momento no rodapé. <a href="/privacidade">Política de Privacidade</a>.</p>
     </div>
     <div class="consent__actions">
-      <button type="button" class="btn btn--ghost btn--sm" data-consent="denied">Recusar</button>
-      <button type="button" class="btn btn--primary btn--sm" data-consent="granted">Aceitar</button>
+      <button type="button" class="btn btn--outline btn--sm" data-consent="denied">Recusar</button>
+      <button type="button" class="btn btn--outline btn--sm" data-consent="granted">Aceitar</button>
     </div>
   </div>
 
+  <script src="/menu.js" defer></script>
   <script src="/ai-whatsapp/ai.js" defer></script>
 </body>
 </html>
