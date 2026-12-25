@@ -9,8 +9,9 @@
   var SENHA = 27;
   var views = S.group('Qual tela ver', 'demo-opts demo-opts--2');
   var phone = S.screen('Celular do cliente'), truck = S.screen('Tela do truck');
-  var wrap = el('div', 'demo-narrow');
-  add(ui.box, add(wrap, views, phone.node, truck.node));
+  views.classList.add('demo-swap');
+  add(ui.box, add(el('div', 'demo-window'), views, add(el('div', 'demo-cols'), phone.node, truck.node)));
+  var narrow = window.matchMedia('(max-width: 700px)'); /* mesmo ponto do .demo-cols */
   var state;
 
   /* stage: 0 escolhendo, 1 enviado, 2 preparando, 3 pronto */
@@ -24,7 +25,7 @@
     return list;
   }
   function switcher(to, text) {
-    return S.button('btn btn--outline btn--full', text, 'switch', function () { show(to, 'switch'); });
+    return S.button('btn btn--outline btn--full demo-swap', text, 'switch', function () { show(to, 'switch'); });
   }
   function show(to, focus) {
     state.view = to;
@@ -46,7 +47,7 @@
       });
       var send = S.button('btn btn--primary btn--full', state.items.length ? 'Fazer pedido · ' + brl(total()) : 'Escolha um item', 'send', function () {
         state.stage = 1;
-        render('switch', phone.node);
+        render(narrow.matches ? 'switch' : 'work', phone.node);
         say('Pedido feito. Sua senha é ' + SENHA + '.');
         S.track('janela', 'pedir');
       });
@@ -61,7 +62,7 @@
     if (state.stage < 3) body.appendChild(switcher(1, 'Ir para a tela do truck'));
     else {
       add(body, el('p', 'demo-hint', 'A senha muda aqui, na própria tela do pedido.'),
-        S.finish('janela', function () { reset(); render('m0', views); say('Simulação reiniciada.'); }));
+        S.finish('janela', function () { reset(); render('m0', narrow.matches ? views : phone.node); say('Simulação reiniciada.'); }));
     }
   }
 
@@ -75,7 +76,7 @@
     if (state.stage < 3) {
       body.appendChild(S.button('btn btn--primary btn--full', state.stage === 1 ? 'Começar preparo' : 'Marcar pronto', 'work', function () {
         state.stage++;
-        render(state.stage === 3 ? 'switch' : 'work');
+        render(state.stage < 3 ? 'work' : (narrow.matches ? 'switch' : 'again'));
         say(state.stage === 3 ? 'Senha ' + SENHA + ' pronta.' : 'Em preparo.');
         S.track('janela', state.stage === 3 ? 'pronto' : 'preparar');
       }));
@@ -93,7 +94,7 @@
     drawTruck(truck.body);
     phone.node.hidden = state.view !== 0;
     truck.node.hidden = state.view !== 1;
-    if (focus) S.focusKey(state.view ? truck.node : phone.node, focus);
+    if (focus) S.focusKey(!narrow.matches ? ui.box : (state.view ? truck.node : phone.node), focus);
     if (focus && focus.charAt(0) === 'v') S.focusKey(views, focus);
     if (shown) S.keepInView(shown);
   }
