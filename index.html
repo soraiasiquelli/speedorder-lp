@@ -27,19 +27,19 @@
   <meta property="og:description" content="Cardápio digital com QR Code, IA no WhatsApp, PDV e KDS para restaurantes, bares e lanchonetes. Fale com a nossa equipe: a instalação é feita para você.">
   <meta property="og:url" content="https://www.speedorder.com.br/">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:image" content="https://www.speedorder.com.br/assets/og-home.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Dashboard do SpeedOrder mostrando cardápio digital, pedidos em tempo real e PDV para restaurantes">
+  <meta property="og:image" content="https://www.speedorder.com.br/assets/logo_speedorder.png">
+  <meta property="og:image:width" content="503">
+  <meta property="og:image:height" content="430">
+  <meta property="og:image:alt" content="Logo do SpeedOrder">
 
   <!-- ============================================================
        TWITTER CARDS — Completo
   ============================================================ -->
-  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Sistema para Restaurantes e Cardápio QR Code | SpeedOrder">
   <meta name="twitter:description" content="Cardápio digital com QR Code, IA no WhatsApp, PDV e KDS. Menos fila e menos erro de pedido. Fale com a nossa equipe.">
-  <meta name="twitter:image" content="https://www.speedorder.com.br/assets/og-home.png">
-  <meta name="twitter:image:alt" content="SpeedOrder — Sistema de gestão para restaurantes">
+  <meta name="twitter:image" content="https://www.speedorder.com.br/assets/logo_speedorder.png">
+  <meta name="twitter:image:alt" content="Logo do SpeedOrder">
 
   <!-- ============================================================
        FAVICON
@@ -101,7 +101,7 @@
     "operatingSystem": "Web",
     "inLanguage": "pt-BR",
     "url": "https://www.speedorder.com.br/",
-    "image": "https://www.speedorder.com.br/assets/og-home.png",
+    "image": "https://www.speedorder.com.br/assets/logo_speedorder.png",
     "description": "Pedidos do salão, do balcão e do WhatsApp chegam na tela da cozinha e no caixa, sem comanda de papel.",
     "provider": {
       "@type": "Organization",
@@ -166,7 +166,7 @@
         "@type": "HowToStep",
         "position": 3,
         "name": "Acompanhamos os primeiros pedidos",
-        "text": "Sua equipe começa a usar com o nosso apoio."
+        "text": "Sua equipe aprende a usar em 15 minutos e começa com o nosso apoio."
       }
     ]
   }
@@ -230,6 +230,22 @@
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "Não. O SpeedOrder funciona no navegador do computador, tablet ou celular."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Como é o suporte?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "O suporte é humano, em português, por WhatsApp e chat, das 8h às 22h."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Os dados do meu restaurante ficam protegidos?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sim. Os dados são guardados com criptografia e backup contínuo."
         }
       },
       {
@@ -313,7 +329,7 @@
           <div class="screen__head">Pedidos <span>Tela ilustrativa</span></div>
           <ul>
             <li class="screen__row"><span class="screen__num">#128</span><span>Mesa 6<small>1 pizza grande meio calabresa, meio portuguesa</small></span><span class="status status--new">Novo</span></li>
-            <li class="screen__row"><span class="screen__num">#127</span><span>WhatsApp, entrega<small>2 X-Salada, 1 refrigerante 2 L</small></span><span class="status status--doing">Preparando</span></li>
+            <li class="screen__row"><span class="screen__num">#127</span><span>WhatsApp, entrega<small>2 X-Salada, 1 refrigerante 2&nbsp;L</small></span><span class="status status--doing">Preparando</span></li>
             <li class="screen__row"><span class="screen__num">#126</span><span>Balcão<small>1 X-Bacon, 1 suco</small></span><span class="status status--done">Pronto</span></li>
             <li class="screen__row"><span class="screen__num">#125</span><span>Mesa 2<small>3 chopes, 1 porção de fritas</small></span><span class="status status--done">Pronto</span></li>
           </ul>
@@ -386,12 +402,12 @@
         <figure class="screen chat" aria-label="Exemplo ilustrativo de pedido pelo WhatsApp">
           <div class="screen__head">Pizzaria do bairro <span>Conversa ilustrativa</span></div>
           <div class="chat__body">
-            <p class="chat__msg">Boa noite! Quero uma pizza grande, meio calabresa e meio portuguesa</p>
-            <p class="chat__msg chat__msg--out">Boa noite! Anotado. É para entrega? Qual o bairro?</p>
-            <p class="chat__msg">Entrega, Jardim América</p>
-            <p class="chat__msg chat__msg--out">Pizza R$ 62,90 + entrega R$ 6,00. Total R$ 68,90. Posso confirmar?</p>
-            <p class="chat__msg">Pode sim</p>
-            <p class="chat__msg chat__msg--out">Pedido confirmado e enviado para a cozinha.</p>
+            <p class="chat__msg"><b class="chat__who">Cliente</b>Boa noite! Quero uma pizza grande, meio calabresa e meio portuguesa</p>
+            <p class="chat__msg chat__msg--out"><b class="chat__who">IA do SpeedOrder</b>Boa noite! Anotado. É para entrega? Qual o bairro?</p>
+            <p class="chat__msg"><b class="chat__who">Cliente</b>Entrega, Jardim América</p>
+            <p class="chat__msg chat__msg--out"><b class="chat__who">IA do SpeedOrder</b>Pizza R$ 62,90 + entrega R$ 6,00. Total R$ 68,90. Posso confirmar?</p>
+            <p class="chat__msg"><b class="chat__who">Cliente</b>Pode sim</p>
+            <p class="chat__msg chat__msg--out"><b class="chat__who">IA do SpeedOrder</b>Pedido confirmado e enviado para a cozinha.</p>
           </div>
         </figure>
       </div>
@@ -516,7 +532,7 @@
         <ol class="steps">
           <li><h3>Agende uma demonstração</h3><p>Preencha o formulário ou chame no WhatsApp e conte como seu restaurante funciona.</p></li>
           <li><h3>Nós configuramos com você</h3><p>Cadastramos produtos, preços, equipe e os QR Codes das mesas, conforme o seu plano.</p></li>
-          <li><h3>Acompanhamos os primeiros pedidos</h3><p>Sua equipe começa a usar com o nosso apoio.</p></li>
+          <li><h3>Acompanhamos os primeiros pedidos</h3><p>Sua equipe aprende a usar em 15 minutos e começa com o nosso apoio.</p></li>
         </ol>
       </div>
     </section>
@@ -554,6 +570,14 @@
           <details class="faq-item">
             <summary><h3>Preciso instalar algum programa?</h3></summary>
             <div class="faq-item__answer">Não. O SpeedOrder funciona no navegador do computador, tablet ou celular.</div>
+          </details>
+          <details class="faq-item">
+            <summary><h3>Como é o suporte?</h3></summary>
+            <div class="faq-item__answer">O suporte é humano, em português, por WhatsApp e chat, das 8h às 22h.</div>
+          </details>
+          <details class="faq-item">
+            <summary><h3>Os dados do meu restaurante ficam protegidos?</h3></summary>
+            <div class="faq-item__answer">Sim. Os dados são guardados com criptografia e backup contínuo.</div>
           </details>
           <details class="faq-item">
             <summary><h3>Como faço para começar?</h3></summary>

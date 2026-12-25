@@ -304,7 +304,7 @@
       return;
     }
 
-    var split = el('div', 'split');
+    var split = el('div', 'bill-split');
     split.appendChild(el('p', 'split__label', 'Dividir a conta entre quantas pessoas?'));
     var opts = el('div', 'split__opts');
     opts.setAttribute('role', 'group');

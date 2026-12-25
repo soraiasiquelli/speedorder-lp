@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Página não encontrada | SpeedOrder</title>
   <meta name="robots" content="noindex">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="/assets/logo-chapeu.svg">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
   <style>
     .nf { padding: var(--section-padding) 0; }
@@ -24,12 +24,12 @@
 <body>
   <header class="navbar" role="banner">
     <div class="container navbar__inner">
-      <a href="/" class="navbar__logo" aria-label="SpeedOrder — página inicial">
-        <img src="/assets/logo_speedorder-sm.png" alt="SpeedOrder" class="navbar__logo-img" width="40" height="34">
-      </a>
+      <a href="/" class="navbar__logo" aria-label="SpeedOrder, página inicial"><img src="/assets/logo-chapeu.svg" alt="" class="navbar__logo-img" width="36" height="37"><span class="brand-name">SpeedOrder</span></a>
       <nav class="navbar__nav" aria-label="Navegação principal">
         <ul class="navbar__links">
           <li><a href="/#funcionalidades">Funcionalidades</a></li>
+          <li><a href="/#planos">Planos</a></li>
+          <li class="navbar__extra"><a href="/#faq">Dúvidas</a></li>
           <li class="nav-drop">
             <button type="button" class="nav-drop__btn">Segmentos<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
             <div class="nav-drop__panel">
@@ -57,10 +57,12 @@
             </div>
           </li>
           <li><a href="/blog">Blog</a></li>
+          <li class="navbar__only-mobile"><a href="/#comecar" class="btn btn--primary btn--full">Agendar demonstração</a></li>
         </ul>
       </nav>
       <div class="navbar__actions">
-        <a href="/#comecar" class="btn btn--primary btn--sm">Falar com a gente</a>
+        <a href="https://wa.me/5511944007513?text=Ol%C3%A1!%20Quero%20conhecer%20o%20SpeedOrder." class="btn btn--ghost btn--sm navbar__login" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="/#comecar" class="btn btn--primary btn--sm">Agendar demonstração</a>
       </div>
     </div>
   </header>
@@ -88,5 +90,55 @@
       </div>
     </section>
   </main>
+  <footer class="footer" id="contato" role="contentinfo">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="/" class="navbar__logo" aria-label="SpeedOrder, página inicial"><img src="/assets/logo-chapeu.svg" alt="" class="navbar__logo-img" width="36" height="37"><span class="brand-name">SpeedOrder</span></a>
+        <p>Sistema para restaurantes com cardápio digital, tela da cozinha, caixa, mesas e entrega.</p>
+        <p class="footer__contact">
+          <a href="mailto:contato@speedorder.com.br">contato@speedorder.com.br</a><br>
+          <a href="https://wa.me/5511944007513" target="_blank" rel="noopener noreferrer">(11) 94400-7513 · WhatsApp</a>
+        </p>
+      </div>
+      <nav class="footer__nav" aria-label="Links do rodapé">
+        <div class="footer__col">
+          <h3>Sistema por segmento</h3>
+          <ul>
+            <li><a href="/restaurantes">Sistema para restaurante</a></li>
+            <li><a href="/bares">Sistema para bar</a></li>
+            <li><a href="/lanchonetes">Sistema para lanchonete</a></li>
+            <li><a href="/fast-food">Software para fast food</a></li>
+            <li><a href="/cafeterias">Sistema para cafeteria</a></li>
+            <li><a href="/food-trucks">Sistema para food truck</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h3>SpeedOrder AI</h3>
+          <ul>
+            <li><a href="/ai-whatsapp">Atendimento automático no WhatsApp</a></li>
+            <li><a href="/ai-whatsapp/pizzaria">IA para pizzaria no WhatsApp</a></li>
+            <li><a href="/ai-whatsapp/hamburgueria">Robô de pedidos para hamburgueria</a></li>
+            <li><a href="/ai-whatsapp/confeitaria">IA para confeitaria no WhatsApp</a></li>
+            <li><a href="/ai-whatsapp/marmitaria">Robô de pedidos para marmitaria</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h3>SpeedOrder</h3>
+          <ul>
+            <li><a href="/">Cardápio digital, PDV e KDS</a></li>
+            <li><a href="/blog">Blog</a></li>
+            <li><a href="/#comecar">Contato</a></li>
+            <li><a href="/privacidade">Política de Privacidade</a></li>
+            <li><a href="/termos">Termos de Uso</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="container footer__bottom">
+      <p>© 2026 SpeedOrder. Todos os direitos reservados.</p>
+      <p>Desenvolvido por <a href="https://www.pleiadessystems.com.br" target="_blank" rel="noopener noreferrer">Pleiades Systems</a> · CNPJ 68.472.999/0001-05</p>
+    </div>
+  </footer>
+  <script src="/menu.js" defer></script>
 </body>
 </html>
