@@ -110,7 +110,7 @@
           <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Privacidade</p>
           <h1 class="section-heading__title">Política de Privacidade</h1>
         </div>
-        <p class="legal__updated">Última atualização: 18/09/2026</p>
+        <p class="legal__updated">Última atualização: 25/12/2026</p>
 
         <p class="legal__intro">Esta Política de Privacidade explica como a <strong>Pleiades Systems</strong> coleta, usa, armazena e protege os dados pessoais de quem utiliza o <strong>SpeedOrder</strong>, nossa plataforma de pedidos por QR Code para restaurantes, bares, lanchonetes e cafeterias, incluindo o atendimento realizado via WhatsApp. Esta política segue as diretrizes da Lei Geral de Proteção de Dados (Lei nº 13.709/2018 — LGPD).</p>
 
@@ -123,6 +123,8 @@
           <li><strong>Dados de identificação:</strong> nome do cliente ou do responsável pelo estabelecimento.</li>
           <li><strong>Dados de contato:</strong> número de telefone/WhatsApp e, quando fornecido, e-mail.</li>
           <li><strong>Conteúdo das interações:</strong> mensagens trocadas pelo WhatsApp e o conteúdo dos pedidos realizados (itens, quantidades, observações e status do pedido).</li>
+          <li><strong>Dados de entrega:</strong> endereço informado pelo cliente, quando o pedido é para entrega.</li>
+          <li><strong>Dados de pagamento e fiscais:</strong> forma de pagamento, valor, situação do pagamento e, quando informado para a nota fiscal, o CPF.</li>
           <li><strong>Dados dos estabelecimentos parceiros:</strong> nome do restaurante/cafeteria, cardápio, dados de contato e informações operacionais necessárias para o funcionamento da plataforma.</li>
         </ul>
 
@@ -147,9 +149,15 @@
         <p>Não vendemos dados pessoais. Compartilhamos dados apenas na medida necessária para o funcionamento do SpeedOrder, com os seguintes tipos de parceiros:</p>
         <ul>
           <li><strong>Meta / WhatsApp:</strong> as mensagens são enviadas e recebidas através da WhatsApp Business Platform (Cloud API), operada pela Meta, para viabilizar o atendimento e o recebimento de pedidos pelo WhatsApp;</li>
-          <li><strong>Ferramentas de automação:</strong> utilizamos o n8n para automatizar o processamento de pedidos e mensagens entre os sistemas do SpeedOrder;</li>
-          <li><strong>Prestadores de infraestrutura e serviços:</strong> provedores de hospedagem, formulários de contato e fontes/recursos de terceiros usados no site, estritamente para viabilizar a operação da plataforma e do site.</li>
+          <li><strong>Hospedagem:</strong> o sistema e o banco de dados do SpeedOrder ficam em servidores da Integrator Host, e este site é hospedado pela Vercel;</li>
+          <li><strong>Pagamentos:</strong> para gerar e confirmar o Pix pedido pelo WhatsApp, enviamos ao Mercado Pago o valor, o nome e o telefone do cliente. Quando o estabelecimento usa a maquininha integrada, os dados do pagamento passam pelo PagBank;</li>
+          <li><strong>Endereços e rotas:</strong> quando o estabelecimento cobra a entrega por distância, enviamos o endereço informado ao Google Maps para localizar o destino e calcular a taxa;</li>
+          <li><strong>Nota fiscal:</strong> quando o estabelecimento emite NFC-e, enviamos os dados da venda e, se informado, o CPF do consumidor à Focus NFe, que transmite a nota à Secretaria da Fazenda;</li>
+          <li><strong>iFood:</strong> quando o estabelecimento conecta a loja, recebemos do iFood os pedidos feitos por lá e informamos o andamento deles;</li>
+          <li><strong>E-mails do sistema:</strong> usamos o Resend para enviar mensagens como ativação de conta e recuperação de senha;</li>
+          <li><strong>Site:</strong> os formulários de contato são enviados pelo Formspree, as visitas são medidas pelo Google Analytics e as fontes são carregadas do Google Fonts.</li>
         </ul>
+        <p>Alguns desses serviços só são usados quando o estabelecimento ativa o recurso correspondente. Parte deles pode guardar ou processar dados em servidores fora do Brasil.</p>
         <p>Esses parceiros têm acesso apenas aos dados necessários para prestar o serviço contratado e estão sujeitos a obrigações de confidencialidade e segurança da informação.</p>
 
         <h2>6. Por quanto tempo guardamos os dados</h2>
@@ -174,6 +182,7 @@
 
         <h2>9. Segurança dos dados</h2>
         <p>Adotamos medidas técnicas e organizacionais razoáveis para proteger os dados pessoais contra acessos não autorizados, perda, alteração ou vazamento, incluindo controle de acesso e boas práticas de armazenamento. Ainda assim, nenhum sistema é completamente livre de riscos; caso identifique qualquer incidente de segurança relacionado aos seus dados, entre em contato conosco imediatamente.</p>
+        <p>Se uma autoridade pública pedir dados pessoais, conferimos se o pedido é legal, contestamos o que não for, entregamos somente o mínimo necessário e registramos a solicitação.</p>
 
         <h2>10. Contato</h2>
         <p>Em caso de dúvidas sobre esta Política de Privacidade ou para exercer seus direitos como titular de dados, entre em contato com:</p>
