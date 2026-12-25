@@ -100,7 +100,7 @@
           { "@type": "Question", "name": "Como o sistema cobra a pizza com mais de um sabor?", "acceptedAnswer": { "@type": "Answer", "text": "Quem atende monta a pizza com 2 ou 3 sabores no painel, e o preço é o do sabor mais caro. Na comanda, cada sabor sai em uma linha." } },
           { "@type": "Question", "name": "Dá para anotar sem cebola ou bem assada?", "acceptedAnswer": { "@type": "Answer", "text": "Sim. Cada item do pedido aceita uma observação, que segue junto com ele para a cozinha." } },
           { "@type": "Question", "name": "Como funciona a taxa de entrega?", "acceptedAnswer": { "@type": "Answer", "text": "Você pode cobrar por bairro ou por distância. O sistema também tem entregador. Taxas de entrega e entregador entram a partir do plano Speed." } },
-          { "@type": "Question", "name": "Serve para pizzaria com salão?", "acceptedAnswer": { "@type": "Answer", "text": "Serve. Há mapa de mesas, caixa e divisão da conta em partes iguais ou por itens. Mesas, caixa e divisão de conta entram a partir do plano Speed." } },
+          { "@type": "Question", "name": "Serve para pizzaria com salão?", "acceptedAnswer": { "@type": "Answer", "text": "Serve. Há mapa de mesas, caixa e divisão da conta em partes iguais ou por itens. Mesas e caixa estão em todos os planos; a divisão de conta entra a partir do plano Speed." } },
           { "@type": "Question", "name": "Os pedidos do iFood aparecem no sistema?", "acceptedAnswer": { "@type": "Answer", "text": "Sim, no plano Full Speed. Os pedidos do iFood chegam na mesma tela." } },
           { "@type": "Question", "name": "O sistema emite nota fiscal?", "acceptedAnswer": { "@type": "Answer", "text": "No plano Full Speed há emissão de NFC-e. Ela exige certificado digital e cadastro fiscal do restaurante." } },
           { "@type": "Question", "name": "Quanto custa?", "acceptedAnswer": { "@type": "Answer", "text": "São quatro planos por mês: Start R$ 89, Speed R$ 129, Turbo R$ 180 e Full Speed R$ 250. A IA no WhatsApp e o Pix automático entram a partir do Turbo." } }
@@ -323,7 +323,9 @@
             <ul class="plan__list">
               <li>Pedidos</li>
               <li>Cardápio digital</li>
+              <li>Mesas com QR Code</li>
               <li>Tela da cozinha</li>
+              <li>Caixa</li>
               <li>1 usuário de equipe</li>
             </ul>
             <a href="#comecar" class="btn btn--outline btn--full" data-track="cta_click" data-cta="planos_testar">Agendar demonstração</a>
@@ -336,10 +338,8 @@
             <p class="plan__for">Mais controle para salão e entrega.</p>
             <ul class="plan__list">
               <li class="plan__base">Tudo do Start</li>
-              <li>Mesas com QR Code</li>
               <li>App do garçom</li>
               <li>Divisão de conta</li>
-              <li>Caixa</li>
               <li>Equipe ilimitada</li>
               <li>Taxas de entrega</li>
               <li>Entregador</li>
@@ -402,7 +402,7 @@
           </details>
           <details class="faq-item">
             <summary><h3>Serve para pizzaria com salão?</h3></summary>
-            <div class="faq-item__answer">Serve. Há mapa de mesas, caixa e divisão da conta em partes iguais ou por itens. Mesas, caixa e divisão de conta entram a partir do plano Speed.</div>
+            <div class="faq-item__answer">Serve. Há mapa de mesas, caixa e divisão da conta em partes iguais ou por itens. Mesas e caixa estão em todos os planos; a divisão de conta entra a partir do plano Speed.</div>
           </details>
           <details class="faq-item">
             <summary><h3>Os pedidos do iFood aparecem no sistema?</h3></summary>

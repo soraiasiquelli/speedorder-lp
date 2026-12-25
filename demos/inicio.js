@@ -7,8 +7,8 @@
 
   var PEDIDO = {
     origins: [
-      { id: 'mesa', label: 'Mesa', name: 'Mesa 6', note: 'Mesas e divisão de conta: a partir do plano Speed.' },
-      { id: 'balcao', label: 'Balcão', name: 'Balcão', note: 'O caixa faz parte do plano Speed em diante.' },
+      { id: 'mesa', label: 'Mesa', name: 'Mesa 6', note: 'Mesas em todos os planos. Divisão de conta: a partir do plano Speed.' },
+      { id: 'balcao', label: 'Balcão', name: 'Balcão', note: 'O caixa está em todos os planos.' },
       { id: 'whats', label: 'WhatsApp', name: 'WhatsApp, entrega', note: 'IA no WhatsApp: a partir do Turbo. Entregador: a partir do Speed.' }
     ],
     menu: [
@@ -20,9 +20,9 @@
     fee: 600
   };
   var GRUPOS = [
-    { tab: 'Salão', title: 'Mesas', note: 'Cardápio digital em todos os planos. Mesas, garçom e divisão de conta a partir do Speed.',
+    { tab: 'Salão', title: 'Mesas', note: 'Cardápio digital e mesas com QR Code em todos os planos. Garçom e divisão de conta a partir do Speed.',
       rows: [['Mesa 2', 'Ocupada'], ['Mesa 4', 'Livre'], ['Mesa 6', 'Pediu a conta']] },
-    { tab: 'Cozinha e caixa', title: 'Cozinha', note: 'Tela da cozinha em todos os planos. Caixa a partir do Speed.',
+    { tab: 'Cozinha e caixa', title: 'Cozinha', note: 'Tela da cozinha e caixa em todos os planos.',
       rows: [['#126 Balcão', 'Pronto'], ['#127 WhatsApp', 'Preparando'], ['#128 Mesa 6', 'Novo']] },
     { tab: 'Delivery', title: 'Pedido pelo WhatsApp', note: 'IA e Pix automático a partir do Turbo. Entregador a partir do Speed. iFood só no Full Speed.',
       rows: [['Pizza grande', 'R$ 62,90'], ['Taxa de entrega', 'R$ 6,00'], ['Total', 'R$ 68,90']] },
